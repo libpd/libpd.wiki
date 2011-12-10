@@ -1,12 +1,14 @@
 # Embedding Pure Data as a DSP library
 
-## 1. Introduction
+This page describes the low-level C API of libpd.  There are separate pages for [Java](/libpd/libpd/wiki/java) and [Objective-C](/libpd/libpd/wiki/objc).
+
+## Introduction
 
 Fundamentally, the heart and soul of a DSP library is a rendering callback that takes input samples and computes output samples.  Samples go in, magic happens, samples come out.  That's signal processing in its purest form.  In Pure Data, this functionality is intermingled with driver code.  The main purpose of libpd is to liberate raw audio rendering from audio drivers and MIDI drivers.
 
 The second purpose of libpd is to allow for straightforward exchange of control and MIDI messages between Pure Data and client code.  libpd supports bang, float, and symbol messages, as well as lists and typed messages.  (In other words, pointer messages are the only messages that are not supported.)  Client code sends messages to symbols in Pure Data, i.e., messages sent to Pd are akin to those from message boxes of the form **[;foo args(**.  Client code can subscribe to messages sent to symbols in Pd, i.e., adding a subscription is akin to adding a receiver object **[r foo]** in Pd.
 
-## 2. Initializing Pd
+## Initializing Pd
 
 * `void libpd_init()`
 Initialize libpd.
@@ -19,7 +21,7 @@ Add s to the Pd search path.
 
 libpd only looks at the search path; the extra path is not used.
 
-## 3. Opening patches
+## Opening patches
 
 * `void *libpd_openfile(const char *name, const char *dir)`
 Open a patch and return an opaque pointer that serves as a handle to the patch; returns NULL on failure.  The handle is useful for closing the patch and for getting its $0 tag.
@@ -30,7 +32,7 @@ Close the patch corresponding to the handle.
 * `int libpd_getdollarzero(void *handle)`
 Return the $0 tag of the patch corresponding to the handle.
 
-## 4. Audio processing with Pd
+## Audio processing with Pd
 
 * `int libpd_blocksize()`
 Return the block size of Pd (always 64).  Pd computes audio in ticks of
@@ -65,7 +67,7 @@ Process one Pd tick and copy the contents of the buffers directly to/from Pd, wi
 
 Note that libpd does not provide any timing functionality of its own.  It only keeps track of time in terms of the number of Pd ticks that have been processed.  Calling the process function at the right times is the responsibility of the client.
 
-## 5. Sending messages to Pd
+## Sending messages to Pd
 
 Simple messages (bang, float, symbol) are sent to Pd with a single function call.
 
@@ -135,7 +137,7 @@ For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
         libpd_message("foo", "bar", 2, v);
 
 
-## 6. Receiving messages from Pd
+## Receiving messages from Pd
 
 In order to receive messages from Pd, client code needs register callback functions and subscribe to messages sent to one ore more symbols.
 
@@ -183,7 +185,7 @@ Note that we need to check for both floats and symbols (i.e., the second if-stat
 `typedef (*t_libpd_messagehook)(const char *source, const char *symbol, int argc, t_atom *argv)`
 Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will trigger a function call like `libpd_messagehook("foo", "bar", 4, argv)`.
 
-## 7. Accessing arrays in Pd
+## Accessing arrays in Pd
 
 libpd provides limited access to arrays in Pd.  In particular, it offers a pair of functions modeled after `memcpy` for reading from and writing to arrays in Pd.  Unlike `memcpy`, however, these functions perform as much sanity checking as possible; they will return an error code if client code attempts to reach beyond the bounds of the arrays in Pd.  Bounds of the client arrays are not checked; those are the responsibility of the client code.
 
@@ -197,7 +199,7 @@ Read n values of the array given by the symbol src and write them to the dest, s
 Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
 
 
-## 8. MIDI support in libpd
+## MIDI support in libpd
 
 libpd supports MIDI in the sense that it provides a mechanism for passing MIDI events between libpd and client code that works exactly like the message passing mechanism described above.
 
@@ -246,31 +248,10 @@ In order to receive MIDI events from Pd, implement functions matching the approp
 
 Note: There seems to be a slight asymmetry in the behavior of MIDI functions; incoming MIDI messages with invalid parameters are rejected, while invalid outgoing parameters are clamped to the appropriate range.  The reason is that each side is as strict as seems reasonable.  Incoming messages come from a language like C or Java where it's easy to handle error conditions, and so libpd will just return an error code if it gets bad parameters.  Outgoing messages come from a Pd patch where range and error checking is more cumbersome, and so libpd is more lenient in this case. 
 
-## 9. Using Pd in a threaded context
 
-libpd is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
+## Using Pd in a threaded context
+
+libpd itself is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
 
 Note:   `m_pd.h` does offer global locking with `sys_lock` and `sys_unlock`, but I don't see how to safely use them.  They use one non-reentrant global lock, and it doesn't seem to be clear who is responsible for it.  In other words, `sys_lock` and `sys_unlock` seem like a recipe for deadlocks.  I recommend using your own private lock.
-
-## 10. Using externals
-
-When dynamically loaded libraries are available, libpd will automatically load externals as needed, as long as the binaries are on the search path.  When dynamic loading is not available, clients can have externals compiled into them and initialize them by calling the setup function after calling the `libpd_init` function.
-
-In particular, iOS apps will have to have their externals compiled into them because dynamic loading is not available under iOS.  On the other hand, loading externals works just fine on Android devices.  Make sure *not* to put externals on the SD card because  Android mounts the SD card with <code>noexec</code>.  Any attempt to load externals from the SD card will fail with an obscure error message.  I learned that the hard way...
-
-The ScenePlayer sample app includes some externals from RjDj, and it illustrates how to build and package externals for Android.
-
-**Warning:** The `expr/expr~` externals of Pd Vanilla are GPL licensed, unlike the rest of Pd Vanilla and libpd.  If you do not want GPL licensed code in your project, make sure not to package the `expr/expr~` externals with your project.  The core libpd binary contains only BSD licensed code, and so you can use it without worrying about GPL issues.  Including externals requires an additional, explicit step on your part, and so it won't happen by accident.
-
-
-## 11. Working with libpd
-
-The Pd Java library illustrates how to work with libpd.  The JNI file `z_jni.c` translates between C types and Java types.  The Java class `PdBase.java` imports the functions of `z_jni.c` into Java and adds some higher-level functionality, such as thread synchronization, compound messages with a single method call, and bookkeeping for subscriptions to messages from Pd.  The interface `PdReceiver.java` provides the basic functionality for receiving messages from Pd, and `PdMidiReceiver.java` does the same for MIDI events.
-
-In addition to the core functionality, it may be desirable to build some utilities.  For instance, the core Java library only accepts one receiver for Pd messages at a time.  The utility class `PdDispatcher.class` implements the `PdReceiver` interface and manages a collection of handlers (instances of `PdListener.java`) for messages sent to individual symbols.
-
-
-## 12. Creating patches for use with libpd
-
-Patches for use with libpd do not use any objects that are specific to libpd; the custom message receiver objects for libpd are added implicitly and do not explicitly occur in the patch.  Input and output of samples occur via **adc~** and **dac~**, as usual.  The workflow is straightforward:  After you've chosen the send and receive objects through which your client code will control your patch, you simply build the patch with the usual GUI elements.  Then you equip your GUI elements with the appropriate send and receive symbols, and your patch is ready to be deployed.  A more detailed discussion of workflow issues is available <a href="http://nettoyeur.noisepages.com/2011/02/libpd-workflow-prototyping-and-production/">here</a>.
 
