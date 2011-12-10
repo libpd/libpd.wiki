@@ -1,8 +1,8 @@
 # Objective-C bindings for libpd
 
 This document only discusses Objective-C code in the libpd repository.
-Further documentation on Xcode and other iOS-specific issues can be
-found in the wiki of pd-for-ios repository.
+Further documentation of Xcode and iOS-specific issues can be found in
+the wiki of pd-for-ios repository.
 
 ## Overview
 
