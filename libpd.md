@@ -1,0 +1,276 @@
+# Embedding Pure Data as a DSP library
+
+## 1. Introduction
+
+Fundamentally, the heart and soul of a DSP library is a rendering callback that takes input samples and computes output samples.  Samples go in, magic happens, samples come out.  That's signal processing in its purest form.  In Pure Data, this functionality is intermingled with driver code.  The main purpose of libpd is to liberate raw audio rendering from audio drivers and MIDI drivers.
+
+The second purpose of libpd is to allow for straightforward exchange of control and MIDI messages between Pure Data and client code.  libpd supports bang, float, and symbol messages, as well as lists and typed messages.  (In other words, pointer messages are the only messages that are not supported.)  Client code sends messages to symbols in Pure Data, i.e., messages sent to Pd are akin to those from message boxes of the form **[;foo args(**.  Client code can subscribe to messages sent to symbols in Pd, i.e., adding a subscription is akin to adding a receiver object **[r foo]** in Pd.
+
+## 2. Initializing Pd
+
+* `void libpd_init()`
+Initialize libpd.
+
+* `void libpd_clear_search_path()`
+Clear the Pd search path, i.e., the path where Pd looks for abstractions and externals; clearing the search path is usually unnecessary because libpd_init() already takes care of this.
+
+* `void libpd_add_to_search_path(const char *s)`
+Add s to the Pd search path.
+
+libpd only looks at the search path; the extra path is not used.
+
+## 3. Opening patches
+
+* `void *libpd_openfile(const char *name, const char *dir)`
+Open a patch and return an opaque pointer that serves as a handle to the patch; returns NULL on failure.  The handle is useful for closing the patch and for getting its $0 tag.
+
+* `void *libpd_closefile(void *handle)`
+Close the patch corresponding to the handle.
+
+* `int libpd_getdollarzero(void *handle)`
+Return the $0 tag of the patch corresponding to the handle.
+
+## 4. Audio processing with Pd
+
+* `int libpd_blocksize()`
+Return the block size of Pd (always 64).  Pd computes audio in ticks of
+64 frames at a time.
+
+* `int libpd_init_audio(int nInputs, int nOutputs, int sampleRate)`
+Initialize audio rendering for the given number of input/output channels and sample rate.  The return value is 0 if and only if the initialization of Pd succeeded.
+
+* `int libpd_process_float(int ticks, float *inBuf, float *outBuf)`
+Read one buffer of input samples from `inBuf`, process them with Pd, and
+write one buffer of output samples to `outBuf`.  In order to reduce the
+overhead of functions calls, libpd offers the option of processing more
+than one Pd tick per audio rendering call.  For minimal latency, choose
+one tick.  If you run into performance issues, try a larger number.  The
+size of each buffer must be the product of the number of channels, the
+number of ticks, and the number of samples per tick.  (The number of
+samples per tick is the value returned by `libpd_blocksize()`, i.e.,
+64.)  Samples will be interleaved in the buffer, i.e., if there are two
+input channels, then `inBuf[0]` is the first sample for the left
+channel, `inBuf[1]` is the first sample for the right channel,
+`inBuf[2]` is the second sample for the left channel, etc.  The return
+value is 0 if and only if the call succeeded.
+
+* `int libpd_process_double(int ticks, double *inBuf, double *outBuf)`
+Like `libpd_process_float`, but with double precision.
+
+* `int libpd_process_short(int ticks, short *inBuf, short *outBuf)`
+Like `libpd_process_float`, but with short samples.  Float samples from Pd are converted to shorts by multiplying by 32767 and casting to short.  For efficiency reasons, this method does not clip the input.  If the float samples from Pd are outside the interval [-1, 1], then the converted short samples will be garbage.  If you expect samples outside of [-1, 1], you need to clip them yourself in your Pd patch.
+
+* `int libpd_process_raw(float *inBuf, float *outBuf)`
+Process one Pd tick and copy the contents of the buffers directly to/from Pd, without striping.  In other words, the channels will be stacked rather than interlaced in inBuf and outBuf.
+
+Note that libpd does not provide any timing functionality of its own.  It only keeps track of time in terms of the number of Pd ticks that have been processed.  Calling the process function at the right times is the responsibility of the client.
+
+## 5. Sending messages to Pd
+
+Simple messages (bang, float, symbol) are sent to Pd with a single function call.
+
+* `int libpd_bang(const char *destination)`
+Send a bang to the destination, i.e., `libpd_bang("foo")` acts like a bang sent
+to **[s foo]** in Pd.
+
+* `int libpd_float(const char *destination, float value)`
+Send a float to the destination.  The return value is 0 if and only if the call succeeded.
+
+* `int libpd_symbol(const char *destination, const char *symbol)`
+Send a symbol to the destination.  The return value is 0 if and only if the call succeeded.
+
+### Sending compound messages: Simple approach for wrapping
+
+There are two ways to send compound (i.e., list or typed) messages to libpd.  The simple approach consists of a sequence of function calls that are easily wrapped for use with other languages, such as Java or Objective-C.
+
+* `int libpd_start_message(int max_length)`
+Initiate the composition of a new list or typed message.  The length parameter indicates an upper bound for the number of elements in the compound message, and the return value is a status code that is zero on success, or nonzero if the length is too large.  Note:  You have to start each list or typed message with libpd_start_message, but you don't have to finish it; it's okay to abandon a message without further cleanup.  Also, since the length parameter is an upper bound, it's okay to request more elements up front than you will actually use in the end.
+
+* `void libpd_add_float(float value)`
+Add a float to the current message
+
+* `void libpd_add_symbol(const char *symbol)`
+Add a symbol to the current message
+
+* `int libpd_finish_list(const char *destination)`
+Finish a list message and send it to the destination.  For instance, the behavior of **[;foo 1 2 a(** is achieved with
+        if (libpd_start_message(16)) { // request space for 16 elements
+          // handle allocation failure, very unlikely in this case
+        }
+        libpd_add_float(1);
+        libpd_add_float(2);
+        libpd_add_symbol("a");
+        libpd_finish_list("foo");
+The return value is 0 if and only if the call succeeded.  Note that we requested 16 elements, but we used only three.  That's perfectly fine.
+
+* `int libpd_finish_message(const char *destination, const char *symbol)`
+Finish a typed message and send it to the destination, with the message name given by the symbol parameter.  For instance, the effect of **[;pd dsp 1(** is achieved with 
+        if (libpd_start_message(16)) { // request space for 16 elements
+          // handle allocation failure, very unlikely in this case
+        }
+        libpd_add_float(1); // we're actually using only one element here
+        libpd_finish_message("pd", "dsp");
+The return value is 0 if and only if the call succeeded.  Note that libpd will let you send a typed message of arbitrary length, but Pd itself will currently only handle typed messages with up to four parameters.
+
+### Sending compound messages: Flexible approach
+
+A slightly more flexible approach to compound messages allows client code to assemble a compound message in an array of type `t_atom[]`.  The client code is responsible for managing the array, but the libpd API protects client code from the internals of `t_atom` by providing convenience functions that manipulate instances of `t_atom`.
+
+* `void libpd_set_float(t_atom *v, float x);`
+Write the float value `x` to the given atom.
+
+* `void libpd_set_symbol(t_atom *v, const char *sym);`
+Write the symbol value `sym` to the given atom.
+
+* `int libpd_list(const char *recv, int argc, t_atom *argv);`
+Send a list given by a length and an array of atoms to the given receiver.  The return value is zero on success, or a negative error code otherwise.
+
+* `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv);`
+Send a typed message to the given receiver.  The return value is zero on success, or a negative error code otherwise.
+
+For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
+        t_atom v[2];
+        libpd_set_float(v, 3.14);
+        libpd_set_symbol(v + 1, "zzz");
+        libpd_message("foo", "bar", 2, v);
+
+
+## 6. Receiving messages from Pd
+
+In order to receive messages from Pd, client code needs register callback functions and subscribe to messages sent to one ore more symbols.
+
+* `void *libpd_bind(const char *symbol)`
+Subscribe to messages sent to the given symbol.  The call `libpd_bind("foo")` adds an object to the patch that behaves much like `[r foo]`, with the output being passed on to the various message hooks of libpd.  The return value is an opaque pointer to the new receiver object; save it in a variable if you want to be able to delete this object later.
+
+* `void libpd_unbind(void *p)`
+Delete the object referred to by the pointer `p`.  This is mostly intended for removing receivers created by `libpd_bind`.
+
+Once the client has subscribed to messages sent to one or more symbols, libpd will try to call the corresponding message hooks.  A subscription to print messages is automatic.  In order to receive print messages from Pd, client code must define a function with the right signature and assign its pointer to `libpd_printhook`.  In order to receive bangs, define the right kind of function and assign it to `libpd_banghook`, etc.
+
+* `t_libpd_printhook libpd_printhook`
+Pointer to the function that is called when Pd wants to print; NULL by default.
+`typedef (*t_libpd_printhook)(const char *s)`
+Signature for print hooks; the parameter s is the string to be printed.
+
+* `t_libpd_banghook libpd_banghook`
+Pointer to the function that is called when Pd wants to send a bang to libpd; `NULL` by default.  If the client has subscribed to the symbol foo with `libpd_bind`, then a bang sent with **[s foo]** will result in the function call `libpd_banghook("foo")`.
+`typedef (*t_libpd_banghook)(const char *source)`
+Signature for bang hooks; the parameter source is the symbol that received the message.
+
+* `t_libpd_floathook libpd_floathook`
+`typedef (*t_libpd_floathook)(const char *source, float value)`
+
+* `t_libpd_symbolhook libpd_symbolhook`
+`typedef (*t_libpd_symbolhook)(const char *source, const char *symbol)`
+
+* `t_libpd_listhook libpd_listhook`
+`typedef (*t_libpd_listhook)(const char *source, int argc, t_atom *argv)`
+Signature for list hooks.  The parameter argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one: 
+        int i;
+        for (i = 0; i < argc; i++) {
+          t_atom a = argv[i];
+          if (libpd_is_float(a)) {
+            float x = libpd_get_float(a);
+            // do something with the float x
+          } else if (libpd_is_symbol(a)) {
+            char *s = libpd_get_symbol(a);
+            // do something with the C string s
+          }
+        }
+Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
+
+* `t_libpd_messagehook libpd_messagehook`
+`typedef (*t_libpd_messagehook)(const char *source, const char *symbol, int argc, t_atom *argv)`
+Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will trigger a function call like `libpd_messagehook("foo", "bar", 4, argv)`.
+
+## 7. Accessing arrays in Pd
+
+libpd provides limited access to arrays in Pd.  In particular, it offers a pair of functions modeled after `memcpy` for reading from and writing to arrays in Pd.  Unlike `memcpy`, however, these functions perform as much sanity checking as possible; they will return an error code if client code attempts to reach beyond the bounds of the arrays in Pd.  Bounds of the client arrays are not checked; those are the responsibility of the client code.
+
+* `int libpd_arraysize(const char *name)`
+Return the size of the given array, or a negative error code if the array doesn't exist.
+
+* `int libpd_read_array(float *dest, const char *src, int offset, int n)`
+Read n values of the array given by the symbol src and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
+
+* `int libpd_write_array(const char *dest, int offset, float *src, int n)`
+Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
+
+
+## 8. MIDI support in libpd
+
+libpd supports MIDI in the sense that it provides a mechanism for passing MIDI events between libpd and client code that works exactly like the message passing mechanism described above.
+
+When dealing with MIDI messages, there is always some confusion over the meaning of parameters.  For instance, channel numbers officially range from 1 to 16, while the wire format encodes channel numbers from 0 to 15.  Pitch bend values range from -8192 to 8191, but the wire format encodes pitch bend values from 0 to 16383, with 8192 corresponding to the neutral position.  Moreover, Pd has a notion of MIDI ports in addition to MIDI channels, and its pitchin/pitchout objects disagree on the right offset; pitchin will output values between 0 and 16383, while pitchout expects input values between -8192 and 8191.  libpd papers over all these subtleties by establishing the following overall conventions:
+
+* Channel numbers start at 0.
+* Pitch bend values range from -8192 to 8191, for both input and output.
+* Channel numbers in libpd encode both Pd channels and ports in the following way: libpd_channel =  pd_channel + 16 * pd_port.  In particular, any nonnegative integer is a valid channel number as far as libpd is concerned.
+
+In order to send MIDI events to Pd, use the following functions.  Each function performs range checks on its parameters and returns a nonzero error code if a parameter is out of range.  If all parameters are within range, it will send the event to Pd and return 0.
+
+* `int libpd_noteon(int channel, int pitch, int velocity)`
+* `int libpd_controlchange(int channel, int controller, int value)`
+* `int libpd_programchange(int channel, int program)`
+* `int libpd_pitchbend(int channel, int value)`
+* `int libpd_aftertouch(int channel, int value)`
+* `int libpd_polyaftertouch(int channel, int pitch, int value)`
+* `int libpd_midibyte(int port, int value)`
+* `int libpd_sysex(int port, int value)`
+* `int libpd_sysrealtime(int port, int value)`
+
+Note that the last three functions, `libpd_midibyte`, `libpd_sysex`, and `libpd_sysrealtime`, take port numbers instead of channel numbers, and they handle one raw MIDI byte at a time, for **[midiin]**, **[sysex]**, and **[realtimein]**.  They are only provided for the sake of completeness; it's not entirely clear to me what those objects are good for.  If you want to use them, you probably want to take a look at the PortMIDI support of Pd in order to get an idea what they do, and how to use the corresponding functions in your own code.
+
+In order to receive MIDI events from Pd, implement functions matching the appropriate signatures and assign them to the desired callback hooks.  Parameters are guaranteed to be in range; if a Pd patch sends invalid parameters to a MIDI output object, libpd will clamp them to the appropriate range before invoking callback hooks.
+
+* `t_libpd_noteonhook libpd_noteonhook;`
+`typedef void (*t_libpd_noteonhook)(int channel, int pitch, int velocity);`
+
+* `t_libpd_controlchangehook libpd_controlchangehook;`
+`typedef void (*t_libpd_controlchangehook)(int channel, int controller, int value);`
+
+* `t_libpd_programchangehook libpd_programchangehook;`
+`typedef void (*t_libpd_programchangehook)(int channel, int program);`
+
+* `t_libpd_pitchbendhook libpd_pitchbendhook;`
+`typedef void (*t_libpd_pitchbendhook)(int channel, int value);`
+
+* `t_libpd_aftertouchhook libpd_aftertouchhook;`
+`typedef void (*t_libpd_aftertouchhook)(int channel, int value);`
+
+* `t_libpd_polyaftertouchhook libpd_polyaftertouchhook;`
+`typedef void (*t_libpd_polyaftertouchhook)(int channel, int pitch, int value);`
+
+* `t_libpd_midibytehook libpd_midibytehook;`
+`typedef void (*t_libpd_midibytehook)(int port, int value);`
+
+Note: There seems to be a slight asymmetry in the behavior of MIDI functions; incoming MIDI messages with invalid parameters are rejected, while invalid outgoing parameters are clamped to the appropriate range.  The reason is that each side is as strict as seems reasonable.  Incoming messages come from a language like C or Java where it's easy to handle error conditions, and so libpd will just return an error code if it gets bad parameters.  Outgoing messages come from a Pd patch where range and error checking is more cumbersome, and so libpd is more lenient in this case. 
+
+## 9. Using Pd in a threaded context
+
+libpd is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
+
+Note:   `m_pd.h` does offer global locking with `sys_lock` and `sys_unlock`, but I don't see how to safely use them.  They use one non-reentrant global lock, and it doesn't seem to be clear who is responsible for it.  In other words, `sys_lock` and `sys_unlock` seem like a recipe for deadlocks.  I recommend using your own private lock.
+
+## 10. Using externals
+
+When dynamically loaded libraries are available, libpd will automatically load externals as needed, as long as the binaries are on the search path.  When dynamic loading is not available, clients can have externals compiled into them and initialize them by calling the setup function after calling the `libpd_init` function.
+
+In particular, iOS apps will have to have their externals compiled into them because dynamic loading is not available under iOS.  On the other hand, loading externals works just fine on Android devices.  Make sure *not* to put externals on the SD card because  Android mounts the SD card with <code>noexec</code>.  Any attempt to load externals from the SD card will fail with an obscure error message.  I learned that the hard way...
+
+The ScenePlayer sample app includes some externals from RjDj, and it illustrates how to build and package externals for Android.
+
+**Warning:** The `expr/expr~` externals of Pd Vanilla are GPL licensed, unlike the rest of Pd Vanilla and libpd.  If you do not want GPL licensed code in your project, make sure not to package the `expr/expr~` externals with your project.  The core libpd binary contains only BSD licensed code, and so you can use it without worrying about GPL issues.  Including externals requires an additional, explicit step on your part, and so it won't happen by accident.
+
+
+## 11. Working with libpd
+
+The Pd Java library illustrates how to work with libpd.  The JNI file `z_jni.c` translates between C types and Java types.  The Java class `PdBase.java` imports the functions of `z_jni.c` into Java and adds some higher-level functionality, such as thread synchronization, compound messages with a single method call, and bookkeeping for subscriptions to messages from Pd.  The interface `PdReceiver.java` provides the basic functionality for receiving messages from Pd, and `PdMidiReceiver.java` does the same for MIDI events.
+
+In addition to the core functionality, it may be desirable to build some utilities.  For instance, the core Java library only accepts one receiver for Pd messages at a time.  The utility class `PdDispatcher.class` implements the `PdReceiver` interface and manages a collection of handlers (instances of `PdListener.java`) for messages sent to individual symbols.
+
+
+## 12. Creating patches for use with libpd
+
+Patches for use with libpd do not use any objects that are specific to libpd; the custom message receiver objects for libpd are added implicitly and do not explicitly occur in the patch.  Input and output of samples occur via **adc~** and **dac~**, as usual.  The workflow is straightforward:  After you've chosen the send and receive objects through which your client code will control your patch, you simply build the patch with the usual GUI elements.  Then you equip your GUI elements with the appropriate send and receive symbols, and your patch is ready to be deployed.  A more detailed discussion of workflow issues is available <a href="http://nettoyeur.noisepages.com/2011/02/libpd-workflow-prototyping-and-production/">here</a>.
+
