@@ -152,28 +152,22 @@ PdBase contains a number of methods for interaction processing audio with libpd,
 
 Return values of type PdAudioStatus indicate success (PdAudioOK), failure (PdAudioError), or conditional success (PdAudioPropertyChanged), meaning that audio components were configured but some parameters had to be adjusted.  You can query the properties in order to determine whether the adjusted parameters are acceptable.
 
-* `- (PdAudioStatus)configureWithSampleRate:(int)sampleRate numberInputChannels:(int)numInputs numberOutputChannels:(int)numOutputs`
-Sets up an audio session for either play and record or just playback, depending on whether input channels were requested.
+* `- (PdAudioStatus)configureWithSampleRate:(int)sampleRate numberInputChannels:(int)numInputs numberOutputChannels:(int)numOutputs mixingEnabled:(BOOL)mixingEnabled`
+Configures an audio session of category Playback or PlayAndRecord, depending on whether you request input channels, as well as an audio unit the runs Pd in its rendering callback.
+
+* `- (PdAudioStatus)configureForAmbientAudioWithSampleRate:(int)sampleRate numberOutputChannels:(int)numOutputs mixingEnabled:(BOOL)mixingEnabled`
+Configures an audio session of category Ambient or SoloAmbient, depending on whether mixing is enabled, as well as an audio unit the runs Pd in its rendering callback.
 
 * `- (PdAudioStatus)configureTicksPerBuffer:(int)ticksPerBuffer`
-Requests a buffer size for audio processing.  Most apps will not have to call this method because CoreAudio provides a reasonable default buffer size.
+Request a buffer size in terms of the desired number of Pd ticks of 64 frames per audio buffer.  Most apps will not need to call this method because CoreAudio provides reasonable default buffer sizes.
 
 * `@property (nonatomic, getter=isActive) BOOL active`
-The setter activates and deactivates the audio thread.  Note that the
-audio components will automatically enable audio processing in Pd.
-There is no need to send messages like [;pd dsp 1(.  Just set the active
-property of your PdAudioController instance as needed and leave the
-internal DSP switch of Pd alone.
+The getter returns a flag indicating whether the audio unit is currently active.  The setter enables or disables the audio thread.
+
+The remaining properties should be self-explanatory.
 
 * `@property (nonatomic, readonly) int sampleRate`
-Returns the current sample rate in Hz.
-
 * `@property (nonatomic, readonly) int numberInputChannels`
-Returns the current number of input channels.
-
 * `@property (nonatomic, readonly) int numberOutputChannels`
-Returns the current number of output channels.
-
+* `@property (nonatomic, readonly) BOOL mixingEnabled`
 * `@property (nonatomic, readonly) int ticksPerBuffer`
-Returns the current audio buffer size, in multiples of 64 frames (aka ticks).
-
