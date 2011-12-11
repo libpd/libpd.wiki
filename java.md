@@ -1,6 +1,11 @@
 # Java bindings for libpd
 
-This document only discusses Objective-C code in the libpd repository.  This document presents a brief overview of the Java classes in the core libpd repository.  Detailed documentation can be found in the javadoc comments in the code.  Further documentation of Eclipse and Android-specific issues can be found in the wiki of pd-for-ios repository.
+This document only discusses Objective-C code in the libpd repository.
+This document presents a brief overview of the Java classes in the core
+libpd repository.  Detailed documentation can be found in the javadoc
+comments in the code.  Further documentation of Eclipse and
+Android-specific issues can be found in the
+[wiki](/libpd/pd-for-android/wiki) of the pd-for-android repository.
 
 * `java.org.puredata.core.PdBase`
 The basic Java wrapper for libpd, providing thread synchronization and conversion of datatypes between C and Java.

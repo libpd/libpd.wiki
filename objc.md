@@ -2,7 +2,7 @@
 
 This document only discusses Objective-C code in the libpd repository.
 Further documentation of Xcode and iOS-specific issues can be found in
-the wiki of pd-for-ios repository.
+the [wiki](/libpd/pd-for-ios/wiki) of the pd-for-ios repository.
 
 ## Overview
 
