@@ -155,9 +155,6 @@ Return values of type PdAudioStatus indicate success (PdAudioOK), failure (PdAud
 * `- (PdAudioStatus)configureWithSampleRate:(int)sampleRate numberInputChannels:(int)numInputs numberOutputChannels:(int)numOutputs`
 Sets up an audio session for either play and record or just playback, depending on whether input channels were requested.
 
-* `- (PdAudioStatus)configureForBackgroundAudioWithSampleRate:(int)sampleRate numberOutputChannels:(int)numOutputs mixingEnabled:(BOOL)mixingEnabled`
-Sets up an audio session for either ambient audio and solo ambient audio, depending on whether mixing is enabled.
-
 * `- (PdAudioStatus)configureTicksPerBuffer:(int)ticksPerBuffer`
 Requests a buffer size for audio processing.  Most apps will not have to call this method because CoreAudio provides a reasonable default buffer size.
 
