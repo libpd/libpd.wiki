@@ -3,3 +3,11 @@
 * [Low-level C API](/libpd/libpd/wiki/libpd)
 * [Java API](/libpd/libpd/wiki/java)
 * [Objective-C API](/libpd/libpd/wiki/objc)
+
+## Resources
+
+Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community/](http://puredata.info/community/)
+
+Pd Anywhere community, the centralized location for discussing libpd development and patching for mobile devices, Processing, OpenFrameworks, games, and more: [http://noisepages.com/groups/pd-everywhere/](http://noisepages.com/groups/pd-everywhere/)
+
+Peter Brinkmann's blog: [http://nettoyeur.noisepages.com/](http://nettoyeur.noisepages.com/)
