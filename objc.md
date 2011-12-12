@@ -152,8 +152,8 @@ PdBase contains a number of methods for interaction processing audio with libpd,
 
 Return values of type PdAudioStatus indicate success (PdAudioOK), failure (PdAudioError), or conditional success (PdAudioPropertyChanged), meaning that audio components were configured but some parameters had to be adjusted.  You can query the properties in order to determine whether the adjusted parameters are acceptable.
 
-* `- (PdAudioStatus)configureWithSampleRate:(int)sampleRate numberInputChannels:(int)numInputs numberOutputChannels:(int)numOutputs mixingEnabled:(BOOL)mixingEnabled`
-Configures an audio session of category Playback or PlayAndRecord, depending on whether you request input channels, as well as an audio unit the runs Pd in its rendering callback.
+* `- (PdAudioStatus)configureWithSampleRate:(int)sampleRate * numberOutputChannels:(int)numOutputs inputEnabled:(BOOL)inputEnabled mixingEnabled:(BOOL)mixingEnabled`
+Configures an audio session of category Playback or PlayAndRecord, depending on whether you request input channels, as well as an audio unit the runs Pd in its rendering callback.  If you request input channels, then the number of input channels will be the same as the number of output channels.
 
 * `- (PdAudioStatus)configureForAmbientAudioWithSampleRate:(int)sampleRate numberOutputChannels:(int)numOutputs mixingEnabled:(BOOL)mixingEnabled`
 Configures an audio session of category Ambient or SoloAmbient, depending on whether mixing is enabled, as well as an audio unit the runs Pd in its rendering callback.
@@ -167,7 +167,8 @@ The getter returns a flag indicating whether the audio unit is currently active.
 The remaining properties should be self-explanatory.
 
 * `@property (nonatomic, readonly) int sampleRate`
-* `@property (nonatomic, readonly) int numberInputChannels`
 * `@property (nonatomic, readonly) int numberOutputChannels`
+* `@property (nonatomic, readonly) BOOL inputEnabled`
 * `@property (nonatomic, readonly) BOOL mixingEnabled`
 * `@property (nonatomic, readonly) int ticksPerBuffer`
+
