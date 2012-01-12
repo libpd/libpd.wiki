@@ -21,7 +21,7 @@ thread its audio processing methods are invoked on.  If you need to make
 sure that messages are dispatched on the main thread, you can use the
 PdUiDispatcher class that's included in pd-for-android.
 
-* `java.org.puredata.core.utils.PdListener`
+* `java.org.puredata.core.PdListener`
 Interface for receiving messages from PdDispatcher instances.
 
 * `java.org.puredata.core.PdMidiReceiver`

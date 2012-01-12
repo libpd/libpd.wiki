@@ -113,11 +113,11 @@ for you.  Listeners must implement the PdListener protocol.
 
 	@protocol PdListener
 	@optional
-	- (void)receiveBang;
-	- (void)receiveFloat:(float)val;
-	- (void)receiveSymbol:(NSString *)symbol;
-	- (void)receiveList:(NSArray *)list;
-	- (void)receiveMessage:(NSString *)message withArguments:(NSArray *)arguments;
+	- (void)receiveBangFromSource:(NSString *)source;
+	- (void)receiveFloat:(float)received fromSource:(NSString *)source;
+	- (void)receiveSymbol:(NSString *)symbol fromSource:(NSString *)source;
+	- (void)receiveList:(NSArray *)list fromSource:(NSString *)source;
+	- (void)receiveMessage:(NSString *)message withArguments:(NSArray *)arguments fromSource:(NSString *)source;
 	@end
 
 ## Accessing arrays in Pd
@@ -167,7 +167,7 @@ The getter returns a flag indicating whether the audio unit is currently active.
 The remaining properties should be self-explanatory.
 
 * `@property (nonatomic, readonly) int sampleRate`
-* `@property (nonatomic, readonly) int numberOutputChannels`
+* `@property (nonatomic, readonly) int numberChannels`
 * `@property (nonatomic, readonly) BOOL inputEnabled`
 * `@property (nonatomic, readonly) BOOL mixingEnabled`
 * `@property (nonatomic, readonly) int ticksPerBuffer`
