@@ -11,7 +11,7 @@ The second purpose of libpd is to allow for straightforward exchange of control 
 ## Initializing Pd
 
 * `void libpd_init()`
-Initialize libpd.
+Initialize libpd.  Note that this function sets up signal handling so that floating point exceptions (SIGFPE) will be ignored.  The goal is to make sure that bad Pd patches cannot cause a crash by dividing by zero.  If you want to handle SIGFPE in your code, you can install a handler after calling `libpd_init()`.
 
 * `void libpd_clear_search_path()`
 Clear the Pd search path, i.e., the path where Pd looks for abstractions and externals; clearing the search path is usually unnecessary because libpd_init() already takes care of this.
