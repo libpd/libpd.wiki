@@ -1,0 +1,1 @@
+The C++ wrapper API is similar to the Java API. More info coming soon. See the cppTest sample for usage details.
