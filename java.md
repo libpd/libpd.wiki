@@ -1,6 +1,6 @@
 # Java bindings for libpd
 
-This document only discusses Objective-C code in the libpd repository.
+This document only discusses Java code in the libpd repository.
 This document presents a brief overview of the Java classes in the core
 libpd repository.  Detailed documentation can be found in the javadoc
 comments in the code.  Further documentation of Eclipse and
