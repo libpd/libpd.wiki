@@ -41,7 +41,7 @@ Return the block size of Pd (always 64).  Pd computes audio in ticks of
 * `int libpd_init_audio(int nInputs, int nOutputs, int sampleRate)`
 Initialize audio rendering for the given number of input/output channels and sample rate.  The return value is 0 if and only if the initialization of Pd succeeded.
 
-* `int libpd_process_float(int ticks, float *inBuf, float *outBuf)`
+* `int libpd_process_float(int ticks, const float *inBuf, float *outBuf)`
 Read one buffer of input samples from `inBuf`, process them with Pd, and
 write one buffer of output samples to `outBuf`.  In order to reduce the
 overhead of functions calls, libpd offers the option of processing more
@@ -56,13 +56,13 @@ channel, `inBuf[1]` is the first sample for the right channel,
 `inBuf[2]` is the second sample for the left channel, etc.  The return
 value is 0 if and only if the call succeeded.
 
-* `int libpd_process_double(int ticks, double *inBuf, double *outBuf)`
+* `int libpd_process_double(int ticks, const double *inBuf, double *outBuf)`
 Like `libpd_process_float`, but with double precision.
 
-* `int libpd_process_short(int ticks, short *inBuf, short *outBuf)`
+* `int libpd_process_short(int ticks, const short *inBuf, short *outBuf)`
 Like `libpd_process_float`, but with short samples.  Float samples from Pd are converted to shorts by multiplying by 32767 and casting to short.  For efficiency reasons, this method does not clip the input.  If the float samples from Pd are outside the interval [-1, 1], then the converted short samples will be garbage.  If you expect samples outside of [-1, 1], you need to clip them yourself in your Pd patch.
 
-* `int libpd_process_raw(float *inBuf, float *outBuf)`
+* `int libpd_process_raw(const float *inBuf, float *outBuf)`
 Process one Pd tick and copy the contents of the buffers directly to/from Pd, without striping.  In other words, the channels will be stacked rather than interlaced in inBuf and outBuf.
 
 Note that libpd does not provide any timing functionality of its own.  It only keeps track of time in terms of the number of Pd ticks that have been processed.  Calling the process function at the right times is the responsibility of the client.
