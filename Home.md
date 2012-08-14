@@ -4,6 +4,7 @@
 * [Java API](/libpd/libpd/wiki/java)
 * [Objective-C API](/libpd/libpd/wiki/objc)
 * [C++ API](/libpd/libpd/wiki/cpp)
+* [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
 
 ## Resources
 
