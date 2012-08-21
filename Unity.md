@@ -1,3 +1,3 @@
 ## Using libpd with Unity3D
 
-To be continued...
+[Tridek Developer Blog](http://blog.tridek.com/post/29834155461/using-libpd-with-unity3d-on-mobile-devices-part-1)
