@@ -3,7 +3,7 @@
 * [Low-level C API](/libpd/libpd/wiki/libpd)
 * [Java API](/libpd/libpd/wiki/java)
 * [Objective-C API](/libpd/libpd/wiki/objc)
-* [C++ API](/libpd/libpd/wiki/cpp)
+* [C++ API](/libpd/libpd/wiki/C---Wrapper-for-libpd)
 * [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
 
 ## Resources
