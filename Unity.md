@@ -1,5 +1,9 @@
 ## Using libpd with Unity3D
 
+For the time being, this page is just an unstructured collection of links to various posts and resources related to libpd and Unity3D.
+
 [Tridek Developer Blog](http://blog.tridek.com/post/29834155461/using-libpd-with-unity3d-on-mobile-devices-part-1)
 
 [libpd4unity](https://github.com/patricksebastien/libpd4unity) by Patrick Sébastien
+
+[Embedding Pure Data into a Unity iOS App](http://bronsonzgeb.blogspot.ca/2012/08/embedding-pure-data-into-unity-ios-app.html) by Bronson Zgeb
