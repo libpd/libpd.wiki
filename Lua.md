@@ -1,5 +1,6 @@
 https://github.com/ghoulsblade/love-pd-audio
-Is a Lua-Module wrapping LibPD and OpenAL for audio-output that allows using PureData files for interactive audio in the Löve2D Game engine or in other lua scripted applications that allow Lua-Module loading.
+Is a Lua-Module wrapping LibPD and OpenAL for audio-output.
+It allows using PureData files for interactive audio in the Löve2D Game engine or in other lua scripted applications, as long as they do not block Lua-Module loading.
 
 Lua is a light-weight and extensible scripting language that is popular in gamedev. (wow,crysis,civ5,warhammer40k,fable2,...)
 Löve2D is a 2D game engine using lua that is sometimes used on GameJams.
