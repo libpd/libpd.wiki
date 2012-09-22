@@ -19,19 +19,19 @@ In retrospect it should have been named it lua-pd-audio, but it wasn't apparent 
 For using it in lua, people download the dll/so/dylib from my the download links,<br>
 add them and some mypatch.pd to the folder with their lua scripts,<br>
 and then do this in their lua script files:<br>
-> require("lovepdaudio") -- this loads the dll/so/dylib
-> player = lovepdaudio.CreatePureDataPlayer("mypatch.pd")
+`require("lovepdaudio") -- this loads the dll/so/dylib`<br>
+`player = lovepdaudio.CreatePureDataPlayer("mypatch.pd")`<br>
 
 at each mainloop step they call<br>
-> lovepdaudio.PureDataPlayer_Update(player)
+`lovepdaudio.PureDataPlayer_Update(player)`<br>
 
-and to make it interactive, when something interesting happens they can call
-> libpd_float("myreceiverobj", 3.1415)
+and to make it interactive, when something interesting happens they can call<br>
+`libpd_float("myreceiverobj", 3.1415)`<br>
 or similar.
 
 to try it out, install lua, make a checkout from github,<br>
 change to the bin/ dir, and run<br>
-> lua test.lua
+`lua test.lua`<br>
 
 At the time of writing (2012-09-22) there are no mac binaries yet,<br>
 so if you're on mac you'd have to get it to compile first, which will involve fixing the makefile.<br>
