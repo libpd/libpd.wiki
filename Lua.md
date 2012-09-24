@@ -16,16 +16,16 @@ Since Löve2D specific stuff wasn't needed when making "love-pd-audio", Löve2D 
 or in all programs using lua that do not explicitly block the module-loading feature.<br>
 In retrospect it should have been named it lua-pd-audio, but it wasn't apparent from the start that it would become generic.<br>
 
-For using it in lua, people download the dll/so/dylib from my the download links,<br>
-add them and some mypatch.pd to the folder with their lua scripts,<br>
+For using it in lua, download the dll/so/dylib from https://github.com/ghoulsblade/love-pd-audio,<br>
+add them and some mypatch.pd to the folder with the lua scripts,<br>
 and then do this in their lua script files:<br>
 `require("lovepdaudio") -- this loads the dll/so/dylib`<br>
 `player = lovepdaudio.CreatePureDataPlayer("mypatch.pd")`<br>
 
-at each mainloop step they call<br>
+at each mainloop step call<br>
 `lovepdaudio.PureDataPlayer_Update(player)`<br>
 
-and to make it interactive, when something interesting happens they can call<br>
+and to make it interactive, when something interesting happens call<br>
 `libpd_float("myreceiverobj", 3.1415)`<br>
 or similar.
 
