@@ -6,6 +6,7 @@
 * [C++ API](/libpd/libpd/wiki/C---Wrapper-for-libpd)
 * [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
 * [Using libpd with Lua / Löve2D](/libpd/libpd/wiki/lua)
+* [Building the C# Api](/libpd/libpd/wiki/Building-the-C%23-Api)
 
 ## Resources
 
