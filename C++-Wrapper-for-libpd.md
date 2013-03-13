@@ -27,3 +27,7 @@ Currently, detailed documentation for the C++ implementation can be found in the
 ## Example Code
 
 See the [cppTest sample source code](https://github.com/libpd/libpd/tree/master/samples/cppTest/src) for a detailed usage example.
+
+## Adding Externals
+
+For adding externals and calling their C setup functions in C++, see [this section](https://github.com/danomatika/ofxPd#adding-pure-data-external-libraries-to-ofxpd) in the [ofxPd](https://github.com/danomatika/ofxPd) readme.
