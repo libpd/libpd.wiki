@@ -8,6 +8,12 @@ Fundamentally, the heart and soul of a DSP library is a rendering callback that 
 
 The second purpose of libpd is to allow for straightforward exchange of control and MIDI messages between Pure Data and client code.  libpd supports bang, float, and symbol messages, as well as lists and typed messages.  (In other words, pointer messages are the only messages that are not supported.)  Client code sends messages to symbols in Pure Data, i.e., messages sent to Pd are akin to those from message boxes of the form **[;foo args(**.  Client code can subscribe to messages sent to symbols in Pd, i.e., adding a subscription is akin to adding a receiver object **[r foo]** in Pd.
 
+## Build Settings
+
+libpd itself is "pure C" and only requires a C compiler. You will, however, need to set the following defines in your C flags in order to build it successfully:
+
+    -DPD -DHAVE_UNISTD_H -DUSEAPI_DUMMY
+
 ## Initializing Pd
 
 * `void libpd_init()`
@@ -254,4 +260,3 @@ Note: There seems to be a slight asymmetry in the behavior of MIDI functions; in
 libpd itself is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
 
 Note:   `m_pd.h` does offer global locking with `sys_lock` and `sys_unlock`, but I don't see how to safely use them.  They use one non-reentrant global lock, and it doesn't seem to be clear who is responsible for it.  In other words, `sys_lock` and `sys_unlock` seem like a recipe for deadlocks.  I recommend using your own private lock.
-
