@@ -14,6 +14,10 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 
     -DPD -DHAVE_UNISTD_H -DUSEAPI_DUMMY
 
+* `PD`: sets defines for building libpd
+* `HAVE_UNISTD_H`: the unix standard headers are available
+* `USEAPI_DUMMY`: use the dummy interface instead of a sound api
+
 ## Initializing Pd
 
 * `void libpd_init()`
@@ -145,7 +149,7 @@ For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
 
 ## Receiving messages from Pd
 
-In order to receive messages from Pd, client code needs register callback functions and subscribe to messages sent to one ore more symbols.
+In order to receive messages from Pd, client code needs register callback functions and subscribe to messages sent to one or more symbols.
 
 * `void *libpd_bind(const char *symbol)`
 Subscribe to messages sent to the given symbol.  The call `libpd_bind("foo")` adds an object to the patch that behaves much like `[r foo]`, with the output being passed on to the various message hooks of libpd.  The return value is an opaque pointer to the new receiver object; save it in a variable if you want to be able to delete this object later.
@@ -260,3 +264,23 @@ Note: There seems to be a slight asymmetry in the behavior of MIDI functions; in
 libpd itself is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
 
 Note:   `m_pd.h` does offer global locking with `sys_lock` and `sys_unlock`, but I don't see how to safely use them.  They use one non-reentrant global lock, and it doesn't seem to be clear who is responsible for it.  In other words, `sys_lock` and `sys_unlock` seem like a recipe for deadlocks.  I recommend using your own private lock.
+
+## Concatenating Print Messages
+
+By default, the `libpd_printhook` returns individual words and spaces:
+
+ie "hello 123" is sent in 3 parts -> "hello", " ", "123".
+
+libpd comes with a concatenation utility layer in `libpd_wrapper/util/z_print_util.h` that concatenates theses messages and returns them as a single line.
+
+* `t_libpd_printhook libpd_concatenated_printhook`
+Pointer to the function that is called when the concatenation layer has finished a full print line; NULL by default. The function pointer types is the same as the one called by `libpd_printhook`: `typedef (*t_libpd_printhook)(const char *s)`
+Signature for print hooks; the parameter s is the string to be printed.
+
+Assign this function pointer to `libpd_printhook` or `libpd_queued_printhook`,
+depending on whether you're using queued messages, to intercept and concatenate print messages. Then assign your printer handler to `libpd_concatenated_printhook`:
+
+    libpd_printhook = (t_libpd_printhook) libpd_print_concatenator;
+    libpd_concatenated_printhook = (t_libpd_printhook) yourPrintHandler;
+
+Note: The concatenated string pointer argument returned to your print handler is only good for the duration of the print callback; if you intend to use the argument after the callback has returned, you need to make a defensive copy.
