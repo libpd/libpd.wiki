@@ -261,9 +261,69 @@ Note: There seems to be a slight asymmetry in the behavior of MIDI functions; in
 
 ## Using Pd in a threaded context
 
-libpd itself is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
+### libpd
+
+The base libpd itself is NOT thread-safe.  This was a deliberate design decision because thread synchronization depends on the needs of the client code.  As a general rule, if libpd is used in a threaded setting, then all functions of libpd must be protected by locks.  Moreover, only one thread may assemble a compound message at any given time, i.e., the lock must be acquired before the call to `libpd_start_message` and released after the call to `libpd_finish_list/message`.  Failure to protect compound messages with locks will lead to obscure crashes.
 
 Note:   `m_pd.h` does offer global locking with `sys_lock` and `sys_unlock`, but I don't see how to safely use them.  They use one non-reentrant global lock, and it doesn't seem to be clear who is responsible for it.  In other words, `sys_lock` and `sys_unlock` seem like a recipe for deadlocks.  I recommend using your own private lock.
+
+### libpd_queued
+
+libpd_queued is a ringbuffer wrapper layer around the base libpd callbacks and is designed to be used in threaded contexts. Essentially, it intercepts messages and adds them to a ringbuffer, which you later on process manually.
+
+It is found in `libpd_wrapper/util/z_queued.h`.
+
+The queued hook function pointer names are similar to the base libpd hook names with the addition of "queued". The function pointer types are the same as the base messaging hooks:
+
+    t_libpd_printhook libpd_queued_printhook;
+    t_libpd_banghook libpd_queued_banghook;
+    ... etc
+    
+    t_libpd_noteonhook libpd_queued_noteonhook;
+    t_libpd_controlchangehook libpd_queued_controlchangehook;
+    ... etc
+
+The queued layer has additional functions for the ringbuffers:
+
+* `int libpd_queued_init()`
+Initialize libpd and the queued ringbuffers. Use in place of `libpd_init()`.
+
+* `void libpd_queued_release()`
+Frees the ringbuffers.
+
+* `void libpd_queued_receive_pd_messages()`
+Process and dispatch received messages in the pd message ringbuffer, which is separate from the midi ringbuffer.
+
+* `void libpd_queued_receive_midi_messages()`
+Process and dispatch receive midi messages in the midi message ringbuffer, which is separate form the pd message ringbuffer.
+
+**Example usage**
+
+Initializing libpd with the queued layer, setting our own custom hooks:
+
+    libpd_queued_printhook = (t_libpd_printhook) libpd_print_concatenator;
+    libpd_concatenated_printhook = (t_libpd_printhook) printHook;
+    
+    libpd_queued_banghook = (t_libpd_banghook) bangHook;
+    libpd_queued_floathook = (t_libpd_floathook) floatHook;
+    libpd_queued_symbolhook = (t_libpd_symbolhook) symbolHook;
+    libpd_queued_listhook = (t_libpd_listhook) listHook;
+    libpd_queued_messagehook = (t_libpd_messagehook) messageHook;
+    
+    libpd_queued_noteonhook = (t_libpd_noteonhook) noteonHook;
+    libpd_queued_controlchangehook = (t_libpd_controlchangehook) controlChangeHook;
+    libpd_queued_programchangehook = (t_libpd_programchangehook) programChangeHook;
+    libpd_queued_pitchbendhook = (t_libpd_pitchbendhook) pitchBendHook;
+    libpd_queued_aftertouchhook = (t_libpd_aftertouchhook) aftertouchHook;
+    libpd_queued_polyaftertouchhook = (t_libpd_polyaftertouchhook) polyAftertouchHook;
+    libpd_queued_midibytehook = (t_libpd_midibytehook) midiByteHook;
+    
+    libpd_queued_init();
+
+Process the ringbuffers manually in whichever thread you want:
+
+    libpd_queued_receive_pd_messages();
+    libpd_queued_receive_midi_messages();
 
 ## Concatenating Print Messages
 
@@ -274,7 +334,7 @@ ie "hello 123" is sent in 3 parts -> "hello", " ", "123".
 libpd comes with a concatenation utility layer in `libpd_wrapper/util/z_print_util.h` that concatenates theses messages and returns them as a single line.
 
 * `t_libpd_printhook libpd_concatenated_printhook`
-Pointer to the function that is called when the concatenation layer has finished a full print line; NULL by default. The function pointer types is the same as the one called by `libpd_printhook`: `typedef (*t_libpd_printhook)(const char *s)`
+Pointer to the function that is called when the concatenation layer has finished a full print line; NULL by default. The function pointer type is the same as the one called by `libpd_printhook`: `typedef (*t_libpd_printhook)(const char *s)`
 Signature for print hooks; the parameter s is the string to be printed.
 
 Assign this function pointer to `libpd_printhook` or `libpd_queued_printhook`,
