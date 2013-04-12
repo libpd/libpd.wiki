@@ -45,7 +45,7 @@ Return the $0 tag of the patch corresponding to the handle.
 ## Audio processing with Pd
 
 * `int libpd_blocksize()`
-Return the block size of Pd (always 64).  Pd computes audio in ticks of
+Return the block size of Pd (default 64).  Pd computes audio in ticks of
 64 frames at a time.
 
 * `int libpd_init_audio(int nInputs, int nOutputs, int sampleRate)`
