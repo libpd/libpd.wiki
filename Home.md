@@ -4,6 +4,7 @@
 * [Java API](/libpd/libpd/wiki/java)
 * [Objective-C API](/libpd/libpd/wiki/objc)
 * [C++ API](/libpd/libpd/wiki/C---Wrapper-for-libpd)
+* [[Python API]]
 * [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
 * [Using libpd with Lua / Löve2D](/libpd/libpd/wiki/lua)
 * [Building the C# Api](/libpd/libpd/wiki/Building-the-C%23-Api)
