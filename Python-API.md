@@ -41,7 +41,7 @@ Then change to the python directory, build the python wrapper, and install it:
 <pre>
 cd python
 make
-sudio make install
+sudo make install
 sudo easy_install pyaudio
 </pre>
 
