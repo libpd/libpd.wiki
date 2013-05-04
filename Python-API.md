@@ -8,7 +8,7 @@ The Python wrapper API is designed to be similar to the [C API](/libpd/libpd/wik
 
 ## Building
 
-The Python wrapper is build using the makefile in the `python` dir in the libpd distribution. Before running the makefile, make sure you have the required dependencies.
+The Python wrapper is built using the makefile in the `python` dir in the libpd distribution. Before running the makefile, make sure you have the required dependencies.
 
 ### Dependencies
 
