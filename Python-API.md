@@ -42,7 +42,6 @@ Then change to the python directory, build the python wrapper, and install it:
 cd python
 make
 sudo make install
-sudo easy_install pyaudio
 </pre>
 
 You should now be able to run the examples in the `python` dir:
