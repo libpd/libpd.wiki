@@ -20,7 +20,7 @@ You'll need to following dependencies:
 
 On Linux, you should be able to install these using your distribution's package manager (apt-get, yum, etc).
 
-On Mac OSX, it is recommended to use [Homebrew](http://mxcl.github.io/homebrew/) or [MacPorts](https://www.macports.org/) package managers. To install the dependencies using Homebrew, you use:
+On Mac OSX, it is recommended to use the [Homebrew](http://mxcl.github.io/homebrew/) or [MacPorts](https://www.macports.org/) package managers. To install the dependencies using Homebrew, you use:
 <pre>
 brew install swig portaudio
 </pre>
