@@ -16,7 +16,7 @@ You'll need to following dependencies:
 
 * swig: generates Python wrapper from the C code
 * portaudio: audio api library
-* pyaudio: Python audio library
+* pyaudio: python portaudio bindings
 
 On Linux, you should be able to install these using your distribution's package manager (apt-get, yum, etc).
 
