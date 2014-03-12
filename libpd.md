@@ -18,6 +18,8 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 * `HAVE_UNISTD_H`: the unix standard headers are available
 * `USEAPI_DUMMY`: use the dummy interface instead of a sound api
 
+If you're using libpd in Xcode, you will also need to add `-DHAVE_ALLOCA_H` as well.
+
 ## Initializing Pd
 
 * `void libpd_init()`
