@@ -9,20 +9,20 @@ src/s_audio_alsa.h
 src/s_audio_alsa.c  
 src/s_audio_audiounit.c  
 src/s_audio_esd.c  
-rm $SRC/src/s_audio_jack.c  
-rm $SRC/src/s_audio_mmio.c  
-rm $SRC/src/s_audio_oss.c  
-rm $SRC/src/s_audio_pa.c  
-rm $SRC/src/s_audio_paring.h  
-rm $SRC/src/s_audio_paring.c  
+src/s_audio_jack.c  
+src/s_audio_mmio.c  
+src/s_audio_oss.c  
+src/s_audio_pa.c  
+src/s_audio_paring.h  
+src/s_audio_paring.c  
 
-**unneeded midi apis**
-rm $SRC/src/s_midi_alsa.c  
-rm $SRC/src/s_midi_dummy.c  
-rm $SRC/src/s_midi_mmio.c  
-rm $SRC/src/s_midi_oss.c  
-rm $SRC/src/s_midi_pm.c  
-rm $SRC/src/s_midi.c  
+**unneeded midi apis**  
+src/s_midi_alsa.c  
+src/s_midi_dummy.c  
+src/s_midi_mmio.c  
+src/s_midi_oss.c  
+src/s_midi_pm.c  
+src/s_midi.c  
 
 **unneeded fft library interfaces**  
 src/d_fft_fftsg.c  
