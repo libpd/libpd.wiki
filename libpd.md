@@ -17,7 +17,7 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 * `PD`: sets defines for building libpd
 * `HAVE_UNISTD_H`: the unix standard headers are available
 * `USEAPI_DUMMY`: use the dummy interface instead of a sound api
-* `HAVE_LIBDL` (optional): load precompiled pure data external dynamic libraries
+* `HAVE_LIBDL` (optional): support precompiled pure data external dynamic library loading
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
 
