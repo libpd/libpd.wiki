@@ -24,14 +24,14 @@ rm $SRC/src/s_midi_oss.c
 rm $SRC/src/s_midi_pm.c  
 rm $SRC/src/s_midi.c  
 
-**unneeded fft library interfaces**
+**unneeded fft library interfaces**  
 src/d_fft_fftsg.c  
 src/d_fft_fftw.c  
 
-**windows-specific main function**
-src/s_entry.c 
+**windows-specific main function**  
+src/s_entry.c
 
-**unneeded external programs**
+**unneeded external programs**  
 src/s_watchdog.c  
-src/u_pdreceive.c  
+src/u_pdreceive.c   
 src/u_pdsend.c  
