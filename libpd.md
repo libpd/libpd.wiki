@@ -17,13 +17,17 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 * `PD`: sets defines for building libpd
 * `HAVE_UNISTD_H`: the unix standard headers are available
 * `USEAPI_DUMMY`: use the dummy interface instead of a sound api
-* `HAVE_LIBDL` (optional): support precompiled pure data external dynamic library loading, requires linking libdl via `-ldl`
+
+### Optional
+
+Optional build defines:
+
+    -DHAVE_LIBDL -DLIBPD_EXTRA
+
+* `HAVE_LIBDL`: support precompiled pure data external dynamic library loading, requires linking libdl via `-ldl`
+* `LIBPD_EXTRA`: init pure-data/extra externals in libpd_init(), requires building libpd with the externals source files
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
-
-If you build libpd with the external sources in pure-data/extra, build libpd with `LIBPD_EXTRA` defined to have the externals setup in when calling libpd_init(). This is done when building libpd using the Makefile:
-
-    make EXTRA=true
 
 ### libpd in Xcode
 
