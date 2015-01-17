@@ -18,7 +18,11 @@ Most of the methods in PdBase are straightforward wrappers of functions in the u
 
 ## Building
 
-libpd is "plain C" and the C++ wrapper only uses the C++ Standard Template Library, so any C++ compiler should be able to build it. As with the C library, you will need to set a number of defines in your C flags, see the C api [Build Settings](https://github.com/libpd/libpd/wiki/libpd) section.  
+libpd is "plain C" and the C++ wrapper only uses the C++ Standard Template Library, so any C++ compiler should be able to build it. As with the C library, you will need to set a number of defines in your C flags, see the C api [Build Settings](https://github.com/libpd/libpd/wiki/libpd) section.
+
+### std::mutex
+
+Locking libpd function calls in PdBase using C++11 std::mutex is available as a conditional compilation option using the `LIBPD_USE_STD_MUTEX` define.
 
 ## Detailed API Documentation
 
