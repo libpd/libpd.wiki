@@ -21,4 +21,4 @@ Peter Brinkmann's blog: [http://nettoyeur.noisepages.com/](http://nettoyeur.nois
 
 ## Utility Information (mainly for developer documentation)
 
-* [List Unused Pure Data source files](/libpd/libpd/wiki/unused-source-list 
+* [List Unused Pure Data source files](/libpd/libpd/wiki/unused-source-list)
