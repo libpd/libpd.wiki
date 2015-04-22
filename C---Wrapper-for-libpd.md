@@ -6,7 +6,7 @@ This document discusses C++ code in the libpd repository.
 
 The C++ wrapper API is designed to be similar to the Java API. All classes use the "pd" namespace.
 
-The class PdBase wraps the C API of libpd, converting data types between C and C++, and adding a << C++ style stream interface for message sending. It does *not* currently provide thread synchronization.
+The class PdBase wraps the C API of libpd, converting data types between C and C++, and adding a << C++ style stream interface for message sending.
 
 In addition to PdBase, there are a number of helper classes, the main of which are:
 
@@ -16,9 +16,15 @@ In addition to PdBase, there are a number of helper classes, the main of which a
 
 Most of the methods in PdBase are straightforward wrappers of functions in the underlying C library; you can find more information in the documentation of the [C API](/libpd/libpd/wiki/libpd).
 
+Thread synchronization is available through either the queued messaging layer (ring buffer) and calling `PdBase::receieveMessages()` & `Pdbase::receieveMidi()` or via C++11 std::mutex (see below).
+
 ## Building
 
 libpd is "plain C" and the C++ wrapper only uses the C++ Standard Template Library, so any C++ compiler should be able to build it. As with the C library, you will need to set a number of defines in your C flags, see the C api [Build Settings](https://github.com/libpd/libpd/wiki/libpd) section.
+
+Build libpd + the cpp wrapper using the Makefile:
+
+    make cpplib UTIL=true EXTRA=true
 
 ### std::mutex
 
@@ -30,8 +36,8 @@ Currently, detailed documentation for the C++ implementation can be found in the
 
 ## Example Code
 
-See the [cppTest sample source code](https://github.com/libpd/libpd/tree/master/samples/cppTest/src) for a detailed usage example.
+See the [pdtest sample source code](https://github.com/libpd/libpd/tree/master/samples/cpp/pdtest/src) for a detailed usage example. Also, see `pdtest_jack` and `pdtest_rtaudio` for usage example with various audio apis.
 
 ## Adding Externals
 
-For adding externals and calling their C setup functions in C++, see [this section](https://github.com/danomatika/ofxPd#adding-pure-data-external-libraries-to-ofxpd) in the [ofxPd](https://github.com/danomatika/ofxPd) readme.
+The built in pd externals found in `pure-data/extra` are setup by default when LIBPD_EXTRA. For adding additional externals and calling their C setup functions in C++, see [this section](https://github.com/danomatika/ofxPd#adding-pure-data-external-libraries-to-ofxpd) in the [ofxPd](https://github.com/danomatika/ofxPd) readme.
