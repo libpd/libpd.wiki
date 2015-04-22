@@ -44,7 +44,7 @@ make
 sudo make install
 </pre>
 
-You should now be able to run the examples in the `python` dir:
+You should now be able to run the examples in the `samples/python` dir:
 <pre>
 python test.py
 python echo.py
@@ -56,4 +56,4 @@ Anyone care to elaborate or link here?
 
 ## Example Code
 
-See the [Python examples](https://github.com/libpd/libpd/tree/master/python) included with libpd for a detailed usage examples.
+See the [Python examples](https://github.com/libpd/libpd/tree/master/samples/python) included with libpd for a detailed usage examples.
