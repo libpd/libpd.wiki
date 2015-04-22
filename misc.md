@@ -8,8 +8,6 @@ In particular, iOS apps will have to have their externals compiled into them bec
 
 The ScenePlayer sample app includes some externals from RjDj, and it illustrates how to build and package externals for Android.
 
-**Warning:** The `expr/expr~` externals of Pd Vanilla are GPL licensed, unlike the rest of Pd Vanilla and libpd.  If you do not want GPL licensed code in your project, make sure not to package the `expr/expr~` externals with your project.  The core libpd binary contains only BSD licensed code, and so you can use it without worrying about GPL issues.  Including externals requires an additional, explicit step on your part, and so it won't happen by accident.
-
 
 ## Working with libpd
 
