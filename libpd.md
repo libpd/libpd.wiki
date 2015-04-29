@@ -199,7 +199,7 @@ Signature for bang hooks; the parameter source is the symbol that received the m
 * `t_libpd_listhook libpd_listhook`
 `typedef (*t_libpd_listhook)(const char *source, int argc, t_atom *argv)`
 Signature for list hooks.  The parameter argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one:
-```c
+  ```c
         int i;
         for (i = 0; i < argc; i++) {
           t_atom a = argv[i];
@@ -211,8 +211,8 @@ Signature for list hooks.  The parameter argc is the length of the list, and the
             // do something with the C string s
           }
         }
-```
-Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
+  ```
+  Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
 
 * `t_libpd_messagehook libpd_messagehook`
 `typedef (*t_libpd_messagehook)(const char *source, const char *symbol, int argc, t_atom *argv)`
