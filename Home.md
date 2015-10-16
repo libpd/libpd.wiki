@@ -15,8 +15,6 @@ Official libpd website: <http://libpd.cc>
 
 Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community/](http://puredata.info/community/)
 
-Pd Anywhere community, the centralized location for discussing libpd development and patching for mobile devices, Processing, OpenFrameworks, games, and more: [http://noisepages.com/groups/pd-everywhere/](http://noisepages.com/groups/pd-everywhere/)
-
 ## Utility Information (mainly for developer documentation)
 
 * [List Unused Pure Data source files](/libpd/libpd/wiki/unused-source-list)
