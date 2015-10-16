@@ -17,8 +17,6 @@ Official Pd community, including the Pd mailing list and "Patching Circle" meats
 
 Pd Anywhere community, the centralized location for discussing libpd development and patching for mobile devices, Processing, OpenFrameworks, games, and more: [http://noisepages.com/groups/pd-everywhere/](http://noisepages.com/groups/pd-everywhere/)
 
-Peter Brinkmann's blog: [http://nettoyeur.noisepages.com/](http://nettoyeur.noisepages.com/)
-
 ## Utility Information (mainly for developer documentation)
 
 * [List Unused Pure Data source files](/libpd/libpd/wiki/unused-source-list)
