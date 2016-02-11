@@ -12,7 +12,6 @@ In addition to PdBase, there are a number of helper classes, the main of which a
 
 * **Patch**: patch instance pointer wrapper, easy access to per instance $0
 * **List**: a multiple data type message with type checking and access
-* **Message**: a simple struct-like class for handling messages when manually polling
 
 Most of the methods in PdBase are straightforward wrappers of functions in the underlying C library; you can find more information in the documentation of the [C API](/libpd/libpd/wiki/libpd).
 
