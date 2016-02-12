@@ -62,3 +62,8 @@ This essentially adds the C++ wrapper classes to your project's build files. You
 
 **Note: All libpd language wrappers require the core libpd C library to function.**
 
+## Related Info
+
+* [Dr. Rafael Hernandez's Learning libPD for iOS video series](https://www.youtube.com/watch?v=uOdt-2Byj20&list=PLn3ODBv0ka5jDXKS374IhS95GeXp4sTGt&index=1)
+* [pd-for-ios Xcode project setup](https://github.com/libpd/pd-for-ios/wiki/ios)
+* [Linking a static library to an iOS project in Xcode 4](http://stackoverflow.com/questions/6124523/linking-a-static-library-to-an-ios-project-in-xcode-4)
