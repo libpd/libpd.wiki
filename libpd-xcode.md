@@ -1,4 +1,4 @@
-Working with libpd using Xcode is designed around the libpd static library Xcode project found at the root of this repository: libpd.xcodeproj. It contains all of the files & settings needed to build & link the libpd C library as well as the Obj-C wrapper as well.
+Working with libpd using Xcode is designed around the libpd static library Xcode project found at the root of this repository: `libpd.xcodeproj`. It contains all of the files & settings needed to build & link the libpd C library as well as the Obj-C wrapper.
 
 ## Nutshell
 
