@@ -1,6 +1,6 @@
 # Embedding Pure Data as a DSP library
 
-This page describes the low-level C API of libpd.  There are separate pages for [Java](/libpd/libpd/wiki/java) and [Objective-C](/libpd/libpd/wiki/objc).
+This page describes the low-level C API of libpd.  There are separate pages for the language wrappers: [Java](/libpd/libpd/wiki/java) [C++](/libpd/libpd/wiki/C---Wrapper-for-libpd), [Objective-C](/libpd/libpd/wiki/objc), etc.
 
 ## Introduction
 
