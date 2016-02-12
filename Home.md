@@ -8,12 +8,13 @@
 * [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
 * [Using libpd with Lua / Löve2D](/libpd/libpd/wiki/lua)
 * [Building the C# Api](/libpd/libpd/wiki/Building-the-C%23-Api) 
+* [Working with libpd in Xcode](/libpd/libpd/wiki/libpd-xcode)
 
 ## Resources
 
 Official libpd website: <http://libpd.cc>
 
-Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community/](http://puredata.info/community/)
+Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community/](http://puredata.info/community)
 
 ## Utility Information
 
