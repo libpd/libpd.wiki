@@ -19,7 +19,7 @@ This overview involves:
 3. Adding the required libpd header search paths to your Xcode project
 4. Adding the C++ wrapper to your project (optional)
 
-**Note: These steps may change in future if Apple makes any major Xcode interface changes.**
+*Note: These steps may change in future if Apple makes any major Xcode interface changes.*
 
 ### Download
 
@@ -62,7 +62,7 @@ If you want to use the C++ wrapper with the libpd.xcodeproj, you will need to do
 
 This essentially adds the C++ wrapper classes to your project's build files. You should now be able to include the C++ wrapper's "PdBase.h" header to your C++ headers.
 
-**Note: All libpd language wrappers require the core libpd C library to function.**
+*Note: All libpd language wrappers require the core libpd C library to function.*
 
 ## Related Info
 
