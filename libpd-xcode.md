@@ -17,7 +17,7 @@ This overview involves:
 3. Adding the required libpd header search paths to your Xcode project
 4. Adding the C++ wrapper to your project (optional)
 
-**Note: these steps may change in future if Apple makes any major Xcode interface changes**
+**Note: These steps may change in future if Apple makes any major Xcode interface changes.**
 
 ### Download
 
