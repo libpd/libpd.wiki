@@ -15,7 +15,7 @@ Working with libpd is various environments/frameworks:
 
 Language/platform specific build info:
 
-* [Working with libpd in Xcode](/libpd/libpd/wiki/libpd-xcode)
+* [Working with libpd in Xcode](libpd/libpd/wiki/Working-with-libpd-in-Xcode)
 * [Building the C# Api](/libpd/libpd/wiki/Building-the-C%23-Api) 
 
 ## Resources
