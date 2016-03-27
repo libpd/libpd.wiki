@@ -22,7 +22,7 @@ Language/platform specific build info:
 
 Official libpd website: <http://libpd.cc>
 
-Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community/](http://puredata.info/community)
+Official Pd community, including the Pd mailing list and "Patching Circle" meatspace community events - great places to learn about Pd and test your patches on devices: [http://puredata.info/community](http://puredata.info/community)
 
 Dr. Rafael Hernandez's Learning libPD video series:
 
