@@ -24,8 +24,7 @@ src/s_midi_oss.c
 src/s_midi_pm.c  
 src/s_midi.c  
 
-**unneeded fft library interfaces**  
-src/d_fft_fftsg.c  
+**unneeded fft library interfaces**   
 src/d_fft_fftw.c  
 
 **windows-specific main function**  
