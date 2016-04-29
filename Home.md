@@ -7,6 +7,7 @@ API references/info:
 * [Objective-C API](/libpd/libpd/wiki/objc)
 * [C++ API](/libpd/libpd/wiki/C---Wrapper-for-libpd)
 * [[Python API]]
+* [[C#]]
 
 Working with libpd is various environments/frameworks:
 
@@ -16,7 +17,6 @@ Working with libpd is various environments/frameworks:
 Language/platform specific build info:
 
 * [Working with libpd in Xcode](libpd/libpd/wiki/Working-with-libpd-in-Xcode)
-* [[C#]]
 
 ## Resources
 
