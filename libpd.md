@@ -22,9 +22,8 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 
 Optional build defines:
 
-    -DHAVE_ALLOCA_H -DHAVE_LIBDL -DLIBPD_EXTRA
+    -DHAVE_LIBDL -DLIBPD_EXTRA
 
-* `HAVE_ALLOCA_H`: define this when building for Mac, Linux, or MinGW/Cygwin to include alloca.h
 * `HAVE_LIBDL`: support precompiled pure data external dynamic library loading, requires linking libdl via `-ldl`
 * `LIBPD_EXTRA`: init pure-data/extra externals in libpd_init(), requires building libpd with the externals source files
 
