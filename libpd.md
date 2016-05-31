@@ -354,7 +354,7 @@ By default, the `libpd_printhook` returns individual words and spaces:
 
 ie "hello 123" is sent in 3 parts -> "hello", " ", "123".
 
-libpd comes with a concatenation utility layer in `libpd_wrapper/util/z_print_util.h` that concatenates theses messages and returns them as a single line.
+libpd comes with a concatenation utility layer in `libpd_wrapper/util/z_print_util.h` that concatenates these messages and returns them as a single line.
 
 * `t_libpd_printhook libpd_concatenated_printhook`
 Pointer to the function that is called when the concatenation layer has finished a full print line; NULL by default. The function pointer type is the same as the one called by `libpd_printhook`: `typedef (*t_libpd_printhook)(const char *s)`
