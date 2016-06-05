@@ -127,6 +127,7 @@ Add a symbol to the current message
 
 * `int libpd_finish_list(const char *destination)`
 Finish a list message and send it to the destination.  For instance, the behavior of **[;foo 1 2 a(** is achieved with
+````
         if (libpd_start_message(16)) { // request space for 16 elements
           // handle allocation failure, very unlikely in this case
         }
@@ -134,6 +135,7 @@ Finish a list message and send it to the destination.  For instance, the behavio
         libpd_add_float(2);
         libpd_add_symbol("a");
         libpd_finish_list("foo");
+````
 The return value is 0 if and only if the call succeeded.  Note that we requested 16 elements, but we used only three.  That's perfectly fine.
 
 * `int libpd_finish_message(const char *destination, const char *symbol)`
