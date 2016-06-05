@@ -15,7 +15,7 @@ In addition to PdBase, there are a number of helper classes, the main of which a
 
 Most of the methods in PdBase are straightforward wrappers of functions in the underlying C library; you can find more information in the documentation of the [C API](/libpd/libpd/wiki/libpd).
 
-Thread synchronization is available through either the queued messaging layer (ring buffer) and calling `PdBase::receieveMessages()` & `Pdbase::receieveMidi()` or via C++11 std::mutex (see below).
+Thread synchronization is available through either the queued messaging layer (ring buffer) and calling `PdBase::receiveMessages()` & `Pdbase::receiveMidi()` or via C++11 std::mutex (see below).
 
 ## Building
 
