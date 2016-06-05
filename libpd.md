@@ -127,7 +127,7 @@ Add a symbol to the current message
 
 * `int libpd_finish_list(const char *destination)`
 Finish a list message and send it to the destination.  For instance, the behavior of **[;foo 1 2 a(** is achieved with
-````c
+```c
         if (libpd_start_message(16)) { // request space for 16 elements
           // handle allocation failure, very unlikely in this case
         }
@@ -135,18 +135,18 @@ Finish a list message and send it to the destination.  For instance, the behavio
         libpd_add_float(2);
         libpd_add_symbol("a");
         libpd_finish_list("foo");
-````
+```
 The return value is 0 if and only if the call succeeded.  Note that we requested 16 elements, but we used only three.  That's perfectly fine.
 
 * `int libpd_finish_message(const char *destination, const char *symbol)`
 Finish a typed message and send it to the destination, with the message name given by the symbol parameter.  For instance, the effect of **[;pd dsp 1(** is achieved with 
-````c
+```c
         if (libpd_start_message(16)) { // request space for 16 elements
           // handle allocation failure, very unlikely in this case
         }
         libpd_add_float(1); // we're actually using only one element here
         libpd_finish_message("pd", "dsp");
-````
+```
 The return value is 0 if and only if the call succeeded.  Note that libpd will let you send a typed message of arbitrary length, but Pd itself will currently only handle typed messages with up to four parameters.
 
 ### Sending compound messages: Flexible approach
@@ -166,12 +166,12 @@ Send a list given by a length and an array of atoms to the given receiver.  The 
 Send a typed message to the given receiver.  The return value is zero on success, or a negative error code otherwise.
 
 For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
-````c
+```c
         t_atom v[2];
         libpd_set_float(v, 3.14);
         libpd_set_symbol(v + 1, "zzz");
         libpd_message("foo", "bar", 2, v);
-````
+```
 
 ## Receiving messages from Pd
 
@@ -186,23 +186,36 @@ Delete the object referred to by the pointer `p`.  This is mostly intended for r
 Once the client has subscribed to messages sent to one or more symbols, libpd will try to call the corresponding message hooks.  A subscription to print messages is automatic.  In order to receive print messages from Pd, client code must define a function with the right signature and assign its pointer to `libpd_printhook`.  In order to receive bangs, define the right kind of function and assign it to `libpd_banghook`, etc.
 
 * `t_libpd_printhook libpd_printhook`
+
 Pointer to the function that is called when Pd wants to print; NULL by default.
+
 `typedef (*t_libpd_printhook)(const char *s)`
+
 Signature for print hooks; the parameter s is the string to be printed.
 
 * `t_libpd_banghook libpd_banghook`
+
 Pointer to the function that is called when Pd wants to send a bang to libpd; `NULL` by default.  If the client has subscribed to the symbol foo with `libpd_bind`, then a bang sent with **[s foo]** will result in the function call `libpd_banghook("foo")`.
+
 `typedef (*t_libpd_banghook)(const char *source)`
+
 Signature for bang hooks; the parameter source is the symbol that received the message.
 
-* `t_libpd_floathook libpd_floathook`
+*
+`t_libpd_floathook libpd_floathook`
+
 `typedef (*t_libpd_floathook)(const char *source, float value)`
 
-* `t_libpd_symbolhook libpd_symbolhook`
+* 
+`t_libpd_symbolhook libpd_symbolhook`
+
 `typedef (*t_libpd_symbolhook)(const char *source, const char *symbol)`
 
-* `t_libpd_listhook libpd_listhook`
+*
+`t_libpd_listhook libpd_listhook`
+
 `typedef (*t_libpd_listhook)(const char *source, int argc, t_atom *argv)`
+
 Signature for list hooks.  The parameter argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one:
   ```c
         int i;
@@ -217,10 +230,11 @@ Signature for list hooks.  The parameter argc is the length of the list, and the
           }
         }
   ```
-  Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
+Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
 
-* `t_libpd_messagehook libpd_messagehook`
+* `t_libpd_messagehook libpd_messagehook`  
 `typedef (*t_libpd_messagehook)(const char *source, const char *symbol, int argc, t_atom *argv)`
+
 Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will trigger a function call like `libpd_messagehook("foo", "bar", 4, argv)`.
 
 ## Accessing arrays in Pd
@@ -228,13 +242,16 @@ Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will tr
 libpd provides limited access to arrays in Pd.  In particular, it offers a pair of functions modeled after `memcpy` for reading from and writing to arrays in Pd.  Unlike `memcpy`, however, these functions perform as much sanity checking as possible; they will return an error code if client code attempts to reach beyond the bounds of the arrays in Pd.  Bounds of the client arrays are not checked; those are the responsibility of the client code.
 
 * `int libpd_arraysize(const char *name)`
-Return the size of the given array, or a negative error code if the array doesn't exist.
+
+⋅⋅⋅Return the size of the given array, or a negative error code if the array doesn't exist.
 
 * `int libpd_read_array(float *dest, const char *src, int offset, int n)`
-Read n values of the array given by the symbol src and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
+
+⋅⋅⋅Read n values of the array given by the symbol src and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
 
 * `int libpd_write_array(const char *dest, int offset, float *src, int n)`
-Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
+
+⋅⋅⋅Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
 
 
 ## MIDI support in libpd
@@ -263,29 +280,27 @@ Note that the last three functions, `libpd_midibyte`, `libpd_sysex`, and `libpd_
 
 In order to receive MIDI events from Pd, implement functions matching the appropriate signatures and assign them to the desired callback hooks.  Parameters are guaranteed to be in range; if a Pd patch sends invalid parameters to a MIDI output object, libpd will clamp them to the appropriate range before invoking callback hooks.
 
-* `t_libpd_noteonhook libpd_noteonhook;`
+* `t_libpd_noteonhook libpd_noteonhook;`  
 `typedef void (*t_libpd_noteonhook)(int channel, int pitch, int velocity);`
 
-* `t_libpd_controlchangehook libpd_controlchangehook;`
+* `t_libpd_controlchangehook libpd_controlchangehook;`  
 `typedef void (*t_libpd_controlchangehook)(int channel, int controller, int value);`
 
-* `t_libpd_programchangehook libpd_programchangehook;`
+* `t_libpd_programchangehook libpd_programchangehook;`  
 `typedef void (*t_libpd_programchangehook)(int channel, int program);`
 
-* `t_libpd_pitchbendhook libpd_pitchbendhook;`
+* `t_libpd_pitchbendhook libpd_pitchbendhook;`  
 `typedef void (*t_libpd_pitchbendhook)(int channel, int value);`
 
-* `t_libpd_aftertouchhook libpd_aftertouchhook;`
+* `t_libpd_aftertouchhook libpd_aftertouchhook;`  
 `typedef void (*t_libpd_aftertouchhook)(int channel, int value);`
 
-* `t_libpd_polyaftertouchhook libpd_polyaftertouchhook;`
+* `t_libpd_polyaftertouchhook libpd_polyaftertouchhook;`  
 `typedef void (*t_libpd_polyaftertouchhook)(int channel, int pitch, int value);`
 
-* `t_libpd_midibytehook libpd_midibytehook;`
-`typedef void (*t_libpd_midibytehook)(int port, int value);`
-
+* `t_libpd_midibytehook libpd_midibytehook;`  
+`typedef void (*t_libpd_midibytehook)(int port, int value);`  
 Note: There seems to be a slight asymmetry in the behavior of MIDI functions; incoming MIDI messages with invalid parameters are rejected, while invalid outgoing parameters are clamped to the appropriate range.  The reason is that each side is as strict as seems reasonable.  Incoming messages come from a language like C or Java where it's easy to handle error conditions, and so libpd will just return an error code if it gets bad parameters.  Outgoing messages come from a Pd patch where range and error checking is more cumbersome, and so libpd is more lenient in this case. 
-
 
 ## Using Pd in a threaded context
 
@@ -302,7 +317,7 @@ libpd_queued is a ringbuffer wrapper layer around the base libpd callbacks and i
 It is found in `libpd_wrapper/util/z_queued.h`.
 
 The queued hook function pointer names are similar to the base libpd hook names with the addition of "queued". The function pointer types are the same as the base messaging hooks:
-````c
+```c
     t_libpd_printhook libpd_queued_printhook;
     t_libpd_banghook libpd_queued_banghook;
     ... etc
@@ -310,25 +325,25 @@ The queued hook function pointer names are similar to the base libpd hook names 
     t_libpd_noteonhook libpd_queued_noteonhook;
     t_libpd_controlchangehook libpd_queued_controlchangehook;
     ... etc
-````
+```
 The queued layer has additional functions for the ringbuffers:
 
-* `int libpd_queued_init()`
+* `int libpd_queued_init()`  
 Initialize libpd and the queued ringbuffers. Use in place of `libpd_init()`.
 
-* `void libpd_queued_release()`
+* `void libpd_queued_release()`  
 Frees the ringbuffers.
 
-* `void libpd_queued_receive_pd_messages()`
+* `void libpd_queued_receive_pd_messages()`  
 Process and dispatch received messages in the pd message ringbuffer, which is separate from the midi ringbuffer.
 
-* `void libpd_queued_receive_midi_messages()`
+* `void libpd_queued_receive_midi_messages()`  
 Process and dispatch receive midi messages in the midi message ringbuffer, which is separate form the pd message ringbuffer.
 
 **Example usage**
 
 Initializing libpd with the queued layer, setting our own custom hooks:
-````c
+```c
     libpd_queued_printhook = (t_libpd_printhook) libpd_print_concatenator;
     libpd_concatenated_printhook = (t_libpd_printhook) printHook;
     
@@ -347,12 +362,12 @@ Initializing libpd with the queued layer, setting our own custom hooks:
     libpd_queued_midibytehook = (t_libpd_midibytehook) midiByteHook;
     
     libpd_queued_init();
-````
+```
 Process the ringbuffers manually in whichever thread you want:
-````c
+```c
     libpd_queued_receive_pd_messages();
     libpd_queued_receive_midi_messages();
-````
+```
 ## Concatenating Print Messages
 
 By default, the `libpd_printhook` returns individual words and spaces:
@@ -361,14 +376,13 @@ ie "hello 123" is sent in 3 parts -> "hello", " ", "123".
 
 libpd comes with a concatenation utility layer in `libpd_wrapper/util/z_print_util.h` that concatenates these messages and returns them as a single line.
 
-* `t_libpd_printhook libpd_concatenated_printhook`
+* `t_libpd_printhook libpd_concatenated_printhook`  
 Pointer to the function that is called when the concatenation layer has finished a full print line; NULL by default. The function pointer type is the same as the one called by `libpd_printhook`: `typedef (*t_libpd_printhook)(const char *s)`
-Signature for print hooks; the parameter s is the string to be printed.
-
+Signature for print hooks; the parameter s is the string to be printed.  
 Assign this function pointer to `libpd_printhook` or `libpd_queued_printhook`,
-depending on whether you're using queued messages, to intercept and concatenate print messages. Then assign your printer handler to `libpd_concatenated_printhook`:
-````c
+depending on whether you're using queued messages, to intercept and concatenate print messages. Then assign your printer handler to `libpd_concatenated_printhook`:  
+```c
     libpd_printhook = (t_libpd_printhook) libpd_print_concatenator;
     libpd_concatenated_printhook = (t_libpd_printhook) yourPrintHandler;
-````
-Note: The concatenated string pointer argument returned to your print handler is only good for the duration of the print callback; if you intend to use the argument after the callback has returned, you need to make a defensive copy.
+```
+   Note: The concatenated string pointer argument returned to your print handler is only good for the duration of the print callback; if you intend to use the argument after the callback has returned, you need to make a defensive copy.
