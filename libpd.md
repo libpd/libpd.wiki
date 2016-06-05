@@ -127,7 +127,7 @@ Add a symbol to the current message
 
 * `int libpd_finish_list(const char *destination)`
 Finish a list message and send it to the destination.  For instance, the behavior of **[;foo 1 2 a(** is achieved with
-````
+````c
         if (libpd_start_message(16)) { // request space for 16 elements
           // handle allocation failure, very unlikely in this case
         }
@@ -140,11 +140,13 @@ The return value is 0 if and only if the call succeeded.  Note that we requested
 
 * `int libpd_finish_message(const char *destination, const char *symbol)`
 Finish a typed message and send it to the destination, with the message name given by the symbol parameter.  For instance, the effect of **[;pd dsp 1(** is achieved with 
+````c
         if (libpd_start_message(16)) { // request space for 16 elements
           // handle allocation failure, very unlikely in this case
         }
         libpd_add_float(1); // we're actually using only one element here
         libpd_finish_message("pd", "dsp");
+````
 The return value is 0 if and only if the call succeeded.  Note that libpd will let you send a typed message of arbitrary length, but Pd itself will currently only handle typed messages with up to four parameters.
 
 ### Sending compound messages: Flexible approach
@@ -164,11 +166,12 @@ Send a list given by a length and an array of atoms to the given receiver.  The 
 Send a typed message to the given receiver.  The return value is zero on success, or a negative error code otherwise.
 
 For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
+````c
         t_atom v[2];
         libpd_set_float(v, 3.14);
         libpd_set_symbol(v + 1, "zzz");
         libpd_message("foo", "bar", 2, v);
-
+````
 
 ## Receiving messages from Pd
 
@@ -299,7 +302,7 @@ libpd_queued is a ringbuffer wrapper layer around the base libpd callbacks and i
 It is found in `libpd_wrapper/util/z_queued.h`.
 
 The queued hook function pointer names are similar to the base libpd hook names with the addition of "queued". The function pointer types are the same as the base messaging hooks:
-
+````c
     t_libpd_printhook libpd_queued_printhook;
     t_libpd_banghook libpd_queued_banghook;
     ... etc
@@ -307,7 +310,7 @@ The queued hook function pointer names are similar to the base libpd hook names 
     t_libpd_noteonhook libpd_queued_noteonhook;
     t_libpd_controlchangehook libpd_queued_controlchangehook;
     ... etc
-
+````
 The queued layer has additional functions for the ringbuffers:
 
 * `int libpd_queued_init()`
@@ -325,7 +328,7 @@ Process and dispatch receive midi messages in the midi message ringbuffer, which
 **Example usage**
 
 Initializing libpd with the queued layer, setting our own custom hooks:
-
+````c
     libpd_queued_printhook = (t_libpd_printhook) libpd_print_concatenator;
     libpd_concatenated_printhook = (t_libpd_printhook) printHook;
     
@@ -344,12 +347,12 @@ Initializing libpd with the queued layer, setting our own custom hooks:
     libpd_queued_midibytehook = (t_libpd_midibytehook) midiByteHook;
     
     libpd_queued_init();
-
+````
 Process the ringbuffers manually in whichever thread you want:
-
+````c
     libpd_queued_receive_pd_messages();
     libpd_queued_receive_midi_messages();
-
+````
 ## Concatenating Print Messages
 
 By default, the `libpd_printhook` returns individual words and spaces:
@@ -364,8 +367,8 @@ Signature for print hooks; the parameter s is the string to be printed.
 
 Assign this function pointer to `libpd_printhook` or `libpd_queued_printhook`,
 depending on whether you're using queued messages, to intercept and concatenate print messages. Then assign your printer handler to `libpd_concatenated_printhook`:
-
+````c
     libpd_printhook = (t_libpd_printhook) libpd_print_concatenator;
     libpd_concatenated_printhook = (t_libpd_printhook) yourPrintHandler;
-
+````
 Note: The concatenated string pointer argument returned to your print handler is only good for the duration of the print callback; if you intend to use the argument after the callback has returned, you need to make a defensive copy.
