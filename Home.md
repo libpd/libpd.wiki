@@ -26,8 +26,8 @@ Official Pd community, including the Pd mailing list and "Patching Circle" meats
 
 Dr. Rafael Hernandez's Learning libPD video series:
 
-* [Learning libPD for iOS](https://www.youtube.com/playlist?list=PLn3ODBv0ka5jDXKS374IhS95GeXp4sTGt)
-* [Learning libPD for Android](https://www.youtube.com/playlist?list=PLn3ODBv0ka5hS5areRFSTi2aydPMiUq3B)
+* [Learning libpd for iOS](https://www.youtube.com/playlist?list=PLn3ODBv0ka5jDXKS374IhS95GeXp4sTGt)
+* [Learning libpd for Android](https://www.youtube.com/playlist?list=PLn3ODBv0ka5hS5areRFSTi2aydPMiUq3B)
 
 ## Utility Information
 
