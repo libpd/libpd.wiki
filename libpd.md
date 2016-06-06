@@ -100,6 +100,8 @@ Note that libpd does not provide any timing functionality of its own.  It only k
 
 ## Sending messages to Pd
 
+Messages from libpd are received by Pd at the beginning of the next tick, i.e.: at the beginning of the next call to one of the functions of the `libpd_process` family.
+
 Simple messages (bang, float, symbol) are sent to Pd with a single function call.
 
 * `int libpd_bang(const char *destination)`
