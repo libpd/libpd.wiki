@@ -241,17 +241,14 @@ Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will tr
 
 libpd provides limited access to arrays in Pd.  In particular, it offers a pair of functions modeled after `memcpy` for reading from and writing to arrays in Pd.  Unlike `memcpy`, however, these functions perform as much sanity checking as possible; they will return an error code if client code attempts to reach beyond the bounds of the arrays in Pd.  Bounds of the client arrays are not checked; those are the responsibility of the client code.
 
-* `int libpd_arraysize(const char *name)`
+* `int libpd_arraysize(const char *name)`  
+Return the size of the given array, or a negative error code if the array doesn't exist.
 
-⋅⋅⋅Return the size of the given array, or a negative error code if the array doesn't exist.
-
-* `int libpd_read_array(float *dest, const char *src, int offset, int n)`
-
-⋅⋅⋅Read n values of the array given by the symbol src and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
+* `int libpd_read_array(float *dest, const char *src, int offset, int n)`  
+Read n values of the array given by the symbol src and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
 
 * `int libpd_write_array(const char *dest, int offset, float *src, int n)`
-
-⋅⋅⋅Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
+  Read n values from the float array src and write them to the array given by the symbol dest.  Range checks and error codes as above.
 
 
 ## MIDI support in libpd
