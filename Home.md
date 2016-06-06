@@ -2,17 +2,17 @@
 
 API references/info:
 
-* [Low-level C API](/libpd/libpd/wiki/libpd)
-* [Java API](/libpd/libpd/wiki/java)
-* [Objective-C API](/libpd/libpd/wiki/objc)
-* [C++ API](/libpd/libpd/wiki/C---Wrapper-for-libpd)
+* [Low-level C API](libpd)
+* [Java API](java)
+* [Objective-C API](objc)
+* [C++ API](C---Wrapper-for-libpd)
 * [[Python API]]
 * [[C#]]
 
 Working with libpd is various environments/frameworks:
 
-* [Using libpd with Unity3D](/libpd/libpd/wiki/unity)
-* [Using libpd with Lua / Löve2D](/libpd/libpd/wiki/lua)
+* [Using libpd with Unity3D](unity)
+* [Using libpd with Lua / Löve2D](lua)
 
 Language/platform specific build info:
 
@@ -33,4 +33,4 @@ Dr. Rafael Hernandez's Learning libPD video series:
 
 (mainly for developer documentation)
 
-* [List Unused Pure Data source files](/libpd/libpd/wiki/unused-source-list)
+* [List Unused Pure Data source files](unused-source-list)
