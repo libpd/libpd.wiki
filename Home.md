@@ -16,7 +16,7 @@ Working with libpd is various environments/frameworks:
 
 Language/platform specific build info:
 
-* [Working with libpd in Xcode](libpd/libpd/wiki/Working-with-libpd-in-Xcode)
+* [Working with libpd in Xcode](Working-with-libpd-in-Xcode)
 
 ## Resources
 
