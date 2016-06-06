@@ -10,7 +10,7 @@ You want to add the libpd.xcodeproj to your Xcode project so it can automaticall
 
 The following contains the basics of manually adding the libpd.xcodeproj to an Xcode project using Xcode 4+.
 
-These steps follow the basic requirements for adding a static library project to any Xcode project, so if you have done this before, it should be familiar. If this process is new, you will be bale to replicate it when adding any other open source library that provides an xcodeproj.
+These steps follow the basic requirements for adding a static library project to any Xcode project, so if you have done this before, it should be familiar. If this process is new, you will be able to replicate it when adding any other open source library that provides an xcodeproj.
 
 This overview involves:
 
