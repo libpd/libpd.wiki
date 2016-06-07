@@ -179,10 +179,12 @@ For example, the typed message `[;foo bar 3.14 zzz(` would be encoded like this:
 
 In order to receive messages from Pd, client code needs register callback functions and subscribe to messages sent to one or more symbols.
 
-* `void *libpd_bind(const char *symbol)`
-Subscribe to messages sent to the given symbol.  The call `libpd_bind("foo")` adds an object to the patch that behaves much like `[r foo]`, with the output being passed on to the various message hooks of libpd.  The return value is an opaque pointer to the new receiver object; save it in a variable if you want to be able to delete this object later.
+* `void *libpd_bind(const char *symbol)`  
+Subscribe to messages sent to the given symbol.  The call `libpd_bind("foo")` adds an object to the patch that behaves much like `[r foo]`, with the output being passed on to the various message hooks of libpd.  The return value is an opaque pointer to the new receiver object; save it in a variable if you want to be able to delete this object later.  
+The call to `libpd_bind()` should take place _after_ you created the patch (e.g.: after the call to `libpd_openfile(file, folder)`)
 
-* `void libpd_unbind(void *p)`
+
+* `void libpd_unbind(void *p)`  
 Delete the object referred to by the pointer `p`.  This is mostly intended for removing receivers created by `libpd_bind`.
 
 Once the client has subscribed to messages sent to one or more symbols, libpd will try to call the corresponding message hooks.  A subscription to print messages is automatic.  In order to receive print messages from Pd, client code must define a function with the right signature and assign its pointer to `libpd_printhook`.  In order to receive bangs, define the right kind of function and assign it to `libpd_banghook`, etc.
