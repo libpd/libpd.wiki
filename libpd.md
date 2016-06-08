@@ -181,7 +181,7 @@ In order to receive messages from Pd, client code needs register callback functi
 
 * `void *libpd_bind(const char *symbol)`  
 Subscribe to messages sent to the given symbol.  The call `libpd_bind("foo")` adds an object to the patch that behaves much like `[r foo]`, with the output being passed on to the various message hooks of libpd.  The return value is an opaque pointer to the new receiver object; save it in a variable if you want to be able to delete this object later.  
-The call to `libpd_bind()` should take place _after_ you created the patch (e.g.: after the call to `libpd_openfile(file, folder)`)
+The call to `libpd_bind()` should take place _after_ the call to `libpd_init()`.
 
 
 * `void libpd_unbind(void *p)`  
