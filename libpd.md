@@ -224,7 +224,7 @@ Signature for list hooks.  The parameter argc is the length of the list, and the
   ```c
         int i;
         for (i = 0; i < argc; i++) {
-          t_atom a = argv[i];
+          t_atom *a = &argv[n];
           if (libpd_is_float(a)) {
             float x = libpd_get_float(a);
             // do something with the float x
