@@ -301,7 +301,12 @@ In order to receive MIDI events from Pd, implement functions matching the approp
 
 * `t_libpd_midibytehook libpd_midibytehook;`  
 `typedef void (*t_libpd_midibytehook)(int port, int value);`  
+
 Note: There seems to be a slight asymmetry in the behavior of MIDI functions; incoming MIDI messages with invalid parameters are rejected, while invalid outgoing parameters are clamped to the appropriate range.  The reason is that each side is as strict as seems reasonable.  Incoming messages come from a language like C or Java where it's easy to handle error conditions, and so libpd will just return an error code if it gets bad parameters.  Outgoing messages come from a Pd patch where range and error checking is more cumbersome, and so libpd is more lenient in this case. 
+
+### Difference in [midiin] functionality compared to pd-vanilla
+
+Note that libpd doesn't do any internal midi byte parsing. This means that the **[midiin]** object in libpd works differently than the pd-vanilla one. For example, while in pd-vanilla **[noteon]** messages will also be received by **[notein]** *and* **[midiin]**, in libpd only data sent using `libpd_midibyte` will be received by the **[midiin]** object.
 
 ## Using Pd in a threaded context
 
