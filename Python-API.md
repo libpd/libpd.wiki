@@ -54,6 +54,32 @@ python echo.py
 
 Anyone care to elaborate or link here?
 
+**methods:**
+<pre>
+libpd_list(dest, *args)
+libpd_message(dest, sym, *args)
+libpd_open_patch(patch, dir = ‘.’)
+libpd_close_patch(dz)
+libpd_subscribe(sym)
+libpd_unsubscribe(sym)
+libpd_compute_audio(flag)
+libpd_release()
+</pre>
+
+**class:  PdManager(inch, outch, srate, ticks)**
+
+**__ init __**
+sets self.ticks, and the following:<br>
+<pre>
+Self.__outbuf = array.array('h', '\x00\x00' * outch * libpd_blocksize())
+libpd_compute_audio(1)
+libpd_init_audio(inch, outch, srate)
+</pre>
+
+**process(inbuf)**
+calls: <pre>libpd_process_short(self.__ticks, inbuf, self.__outbuf)</pre>
+and returns <pre>self.__outbuf</pre>
+
 ## Example Code
 
 See the [Python examples](https://github.com/libpd/libpd/tree/master/samples/python) included with libpd for a detailed usage examples.
