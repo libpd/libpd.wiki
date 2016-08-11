@@ -259,11 +259,11 @@ Read n values of the array given by the symbol src and write them to the dest, s
 
 libpd supports MIDI in the sense that it provides a mechanism for passing MIDI events between libpd and client code that works exactly like the message passing mechanism described above.
 
-When dealing with MIDI messages, there is always some confusion over the meaning of parameters.  For instance, channel numbers officially range from 1 to 16, while the wire format encodes channel numbers from 0 to 15.  Pitch bend values range from -8192 to 8191, but the wire format encodes pitch bend values from 0 to 16383, with 8192 corresponding to the neutral position.  Moreover, Pd has a notion of MIDI ports in addition to MIDI channels, and its pitchin/pitchout objects disagree on the right offset; pitchin will output values between 0 and 16383, while pitchout expects input values between -8192 and 8191.  libpd papers over all these subtleties by establishing the following overall conventions:
+When dealing with MIDI messages, there is always some confusion over the meaning of parameters.  For instance, channel numbers officially range from 1 to 16, while the wire format encodes channel numbers from 0 to 15.  Pitch bend values range from -8192 to 8191, but the wire format encodes pitch bend values from 0 to 16383, with 8192 corresponding to the neutral position.  Moreover, Pd has a notion of MIDI ports in addition to MIDI channels, and its bendin/bendout objects disagree on the right offset; bendin will output values between 0 and 16383, while bendout expects input values between -8192 and 8191.  libpd papers over all these subtleties by establishing the following overall conventions:
 
 * Channel numbers start at 0.
-* Pitch bend values range from -8192 to 8191, for both input and output.
 * Channel numbers in libpd encode both Pd channels and ports in the following way: libpd_channel =  pd_channel + 16 * pd_port.  In particular, any nonnegative integer is a valid channel number as far as libpd is concerned.
+* In your code that uses libpd, pitch bend values range from -8192 to 8191, for both input and output. Inside of your patch, bendin will still output values between 0 and 16383, and bendout should still receive values between -8192 and 8191.
 
 In order to send MIDI events to Pd, use the following functions.  Each function performs range checks on its parameters and returns a nonzero error code if a parameter is out of range.  If all parameters are within range, it will send the event to Pd and return 0.
 
