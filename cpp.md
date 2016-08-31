@@ -15,7 +15,7 @@ In addition to PdBase, there are a number of helper classes, the main of which a
 
 Most of the methods in PdBase are straightforward wrappers of functions in the underlying C library; you can find more information in the documentation of the [C API](/libpd/libpd/wiki/libpd).
 
-Receive messages through a subclass of the PdReceiver abstract class and then implement the callback functions for receiving message types aka receiveBang, receiveFloat, etc. Create an instance of this class and then set it as the libpd receiver via `PdBase::setReceiver()`. The same is true for receiving MIDI data via the PdMidiReceiver abstract class and `PdBase::setMidiReceiver` function.
+Receive messages through a subclass of the PdReceiver abstract class and then implement the callback functions for receiving message types aka `receiveBang`, `receiveFloat`, `receiveList`, etc. Create an instance of this class and then set it as the libpd receiver via `PdBase::setReceiver()`. The same is true for receiving MIDI data via the PdMidiReceiver abstract class and `PdBase::setMidiReceiver` function.
 
 Thread synchronization is available through either the queued messaging layer (ring buffer) and calling `PdBase::receiveMessages()` & `Pdbase::receiveMidi()` or via C++11 std::mutex (see below).
 
