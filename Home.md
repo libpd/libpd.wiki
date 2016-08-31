@@ -5,7 +5,7 @@ API references/info:
 * [Low-level C API](libpd)
 * [Java API](java)
 * [Objective-C API](objc)
-* [C++ API](C---Wrapper-for-libpd)
+* [C++ API](cpp)
 * [[Python API]]
 * [[C#]]
 
