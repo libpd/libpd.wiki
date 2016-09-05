@@ -57,7 +57,7 @@ libpd only looks at the search path; the extra path is not used.
 * `void *libpd_openfile(const char *name, const char *dir)`
 Open a patch and return an opaque pointer that serves as a handle to the patch; returns NULL on failure.  The handle is useful for closing the patch and for getting its $0 tag.
 
-* `void *libpd_closefile(void *handle)`
+* `void libpd_closefile(void *handle)`
 Close the patch corresponding to the handle.
 
 * `int libpd_getdollarzero(void *handle)`
