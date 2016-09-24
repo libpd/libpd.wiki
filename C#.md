@@ -1,5 +1,9 @@
 # The C# API for LibPd
+
+The following is old info. See the [csharp readme](https://github.com/libpd/libpd/blob/master/csharp/readme.txt).
+
 ## Building
+
 ### General
 1. Build the C shared library.
 1. Copy the build result into the folder of the C# project.
