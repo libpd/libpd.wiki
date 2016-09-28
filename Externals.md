@@ -72,7 +72,7 @@ Some pure C libraries are not written with explicit C++ support in mind and, for
 'zexy_setup' was not declared in this scope
 ~~~
 
-In order for the C++ compiler to find the function, we need to add our own declaration. This can be done in your app .cpp file, a project header file, etc. Here I declare the zexy_setup function using a special syntax:
+In order for the C++ compiler to find the function, we need to add our own declaration. This can be done in your app .cpp file, a project header file, etc. Here I declare the "zexy_setup()" function using a special syntax:
 ~~~
 #include "z_libpd.h"
 
@@ -91,6 +91,7 @@ int main() {
     
     ...
 }
+~~~
 
 The `extern "C"` keywords tell the compiler to look for a pure C function, not a C++ function. Add a setup function declaration for any other externals that need it.
 
