@@ -58,6 +58,8 @@ int main() {
     
     // load libs
     zexy_setup();
+
+    ...
 }
 ~~~
 
