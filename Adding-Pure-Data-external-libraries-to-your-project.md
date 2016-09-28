@@ -1,11 +1,11 @@
-libpd only includes the standard set of Pure Data objects as found in the "Vanilla" version of PD. If you wish to include an external library from Pd-extended, etc you need to include the source files in your project and call the library setup function after initializing libpd in order to load the lib.
+libpd only includes the standard set of Pure Data objects as found in the "Vanilla" version of Pd. If you wish to include an external library from Pd-extended, etc you need to include the source files in your project and call the library setup function after initializing libpd in order to load the lib.
 
 Adding external source files
 ----------------------------
 
 The source files for externals included with Pd-extended can be found in the Pure Data Git repositories: <http://git.puredata.info/cgit/>. Other externs may be found elsewhere, including on GitHub.
 
-For example, if we want to include the [zexy external](http://git.puredata.info/cgit/svn2git/libraries/zexy.git/) in our project, we first download the sources files from the Git repository (make sure you have git installed):
+For example, if we want to include the [zexy external](http://git.puredata.info/cgit/svn2git/libraries/zexy.git/) in your project, first download the sources files from the Git repository (make sure you have git installed):
 
     git clone https://git.puredata.info/cgit/svn2git/libraries/zexy.git
 
@@ -39,7 +39,7 @@ If all goes well, you should see some sort of print from the library as it initi
 Forward declaring the external setup function
 ---------------------------------------------
 
-Most Pd externals are designed around being dynamic libraries and are not built or provided with .h header files which include the function declarations. Long story short, if the external's source files only declare the library setup() function in a .c implementation file, you will need to declare the function before you can use it.
+Most Pd externals are designed around being dynamic libraries and are not provided with .h header files which include the function declarations. Long story short, if the external's source files only declare the library setup() function in a .c implementation file, you will need to declare the function before you can use it.
 
 In C, this might look like:
 ~~~
@@ -69,7 +69,7 @@ Some pure C libraries are not written with explicit C++ support in mind and, for
 'zexy_setup' was not declared in this scope
 ~~~
 
-In order for the C++ compiler to find the function, we need to add our own declaration. This can be done in your app .cpp file, a project header file, etc. Here I declare the "zexy_setup()" function using a special syntax:
+In order for the C++ compiler to find the function, you need to add your own declaration. This can be done in your app .cpp file, a project header file, etc. Declare the "zexy_setup()" function using a special syntax:
 ~~~
 #include "z_libpd.h"
 
