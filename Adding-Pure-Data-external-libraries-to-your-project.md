@@ -1,6 +1,3 @@
-Adding Pure Data external libraries to your project
-===================================================
-
 libpd only includes the standard set of Pure Data objects as found in the "Vanilla" version of PD. If you wish to include an external library from Pd-extended, etc you need to include the source files in your project and call the library setup function after initializing libpd in order to load the lib.
 
 Adding external source files
