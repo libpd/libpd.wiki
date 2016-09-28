@@ -9,7 +9,7 @@ API references/info:
 * [[Python API]]
 * [[C#]]
 
-Working with libpd is various environments/frameworks:
+Working with libpd in various environments/frameworks:
 
 * [Using libpd with Unity3D](unity)
 * [Using libpd with Lua / Löve2D](lua)
@@ -17,6 +17,10 @@ Working with libpd is various environments/frameworks:
 Language/platform specific build info:
 
 * [Working with libpd in Xcode](Working-with-libpd-in-Xcode)
+
+Externals
+
+* [Adding Pure Data C/C++ externals to your project](externals)
 
 ## Resources
 
@@ -33,4 +37,4 @@ Dr. Rafael Hernandez's Learning libPD video series:
 
 (mainly for developer documentation)
 
-* [List Unused Pure Data source files](unused-source-list)
+* [List of Unused Pure Data source files](unused-source-list)
