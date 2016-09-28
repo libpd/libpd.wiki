@@ -20,7 +20,7 @@ Language/platform specific build info:
 
 Externals
 
-* [Adding Pure Data C/C++ externals to your project](externals)
+* [Adding Pure Data external libraries to your project](Adding-Pure-Data-external-libraries-to-your-project)
 
 ## Resources
 
