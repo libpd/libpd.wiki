@@ -41,8 +41,8 @@ If all goes well, you should see some sort of print from the library as it initi
 ...
 ~~~
 
-Forward declaring the external setup function (C++, Obj-C, Swift, etc)
-----------------------------------------------------------------------
+Forward declaring the external setup function
+---------------------------------------------
 
 Most Pd externals are designed around being dynamic libraries and are not built or provided with .h header files which include the function declarations. Long story short, if the external's source files only declare the library setup() function in a .c implementation file, you will need to declare the function before you can use it.
 
