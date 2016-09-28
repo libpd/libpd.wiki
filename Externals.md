@@ -125,7 +125,7 @@ void zexy_setup();
 
 ### Swift
 
-In Swift, you will need to create a bridging header file where you can declare the function:
+In Swift, you will need to create a [bridging header file](http://www.learnswiftonline.com/getting-started/adding-swift-bridging-header/) where you can declare the function:
 ~~~
 #ifndef MyProject_Bridging_Header_h
 #define MyProject_Bridging_Header_h
