@@ -120,6 +120,10 @@ void zexy_setup();
 ...
 ~~~
 
+#### Adding files to an Xcode project
+
+Files are typically added to an Xcode project by dragging the files/folders from the Finder into the Xcode project tree. Make sure that when you drag files into Xcode, you check the checkbox next to your project's build target. If not, then those files are added but not added to the target's build and the external will not be built when you build the target. If you're not sure, check if the source files are listed in the "Compile Sources" of the "Build Phases" section of the project.
+
 ### Swift
 
 In Swift, you will need to create a [bridging header file](http://www.learnswiftonline.com/getting-started/adding-swift-bridging-header/) where you can declare the function:
@@ -139,6 +143,8 @@ Then in Swift, you can now call the declared function after initing libpd:
 ~~~
 zexy_setup()
 ~~~
+
+Also, see the *Adding files to an Xcode project* in the Obj-C section above.
 
 ### Java / Python / C#, etc
 
