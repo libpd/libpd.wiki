@@ -13,6 +13,7 @@ Working with libpd in various environments/frameworks:
 
 * [Using libpd with Unity3D](unity)
 * [Using libpd with Lua / Löve2D](lua)
+* [ofxPd: addon for OpenFrameworks](https://github.com/danomatika/ofxPd)
 
 Language/platform specific build info:
 
