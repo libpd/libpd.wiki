@@ -8,7 +8,7 @@ The README contains a [section on compilation](https://github.com/libpd/libpd/bl
 
 ## Example
 
-The code includes an [example of integration LibPD with NAudio](https://github.com/libpd/libpd/tree/master/samples/csharp/naudio). This example uses LibPD as a custom `NAudio.Wave.IWaveProvider`.
+The code includes an [example of integrating LibPD with NAudio](https://github.com/libpd/libpd/tree/master/samples/csharp/naudio). This example uses LibPD as a custom `NAudio.Wave.IWaveProvider`.
 
 ## The API
 
