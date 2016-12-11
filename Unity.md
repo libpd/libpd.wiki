@@ -6,9 +6,13 @@ For the time being, this page is just an unstructured collection of links to var
 
 [libpd4unity](https://github.com/patricksebastien/libpd4unity) by Patrick Sébastien
 
+[LibPd4UnityTools](https://github.com/Magicolo/LibPd4UnityTools) by Magicolo
+
 [Embedding Pure Data into a Unity iOS App](http://bronsonzgeb.blogspot.ca/2012/08/embedding-pure-data-into-unity-ios-app.html) by Bronson Zgeb
 
 [Kalimba: Unity-Pd Bindings using libpd](https://github.com/hagish/kalimba) by Sebastian Dorda
+
+[uPD: A relatively complete alternative to Unity's audio engine using Pure Data and LibPD](https://github.com/Magicolo/uPD) by Magicolo
 
 [UnityLibPD](https://github.com/etienne-p/UnityLibPD) by Etienne Cella
 
