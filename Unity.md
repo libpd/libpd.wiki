@@ -9,3 +9,7 @@ For the time being, this page is just an unstructured collection of links to var
 [Embedding Pure Data into a Unity iOS App](http://bronsonzgeb.blogspot.ca/2012/08/embedding-pure-data-into-unity-ios-app.html) by Bronson Zgeb
 
 [Kalimba: Unity-Pd Bindings using libpd](https://github.com/hagish/kalimba) by Sebastian Dorda
+
+[UnityLibPD](https://github.com/etienne-p/UnityLibPD) by Etienne Cella
+
+[UnityLibpd](https://github.com/Wilsonwaterfish/UnityLibpd) by Wing Sang Wong
