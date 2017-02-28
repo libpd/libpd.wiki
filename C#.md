@@ -43,7 +43,7 @@ Before receiviong messages, you must subscribe to the correspondents receiver. P
 - `public static event LibPDBang Bang`: Delegate for Pd bang messages, defined by `public delegate void LibPDBang(string recv)`, where `recv` is the subscribed receiver name.
 - `public static event LibPDFloat Float`: Delegate for Pd float messages, defined by `public delegate void LibPDFloat(string recv, float x)`, where `recv` is the subscribed receiver name, and `x` is the float value.
 - `public static event LibPDSymbol Symbol`: Delegate for Pd symbol messages, defined by `public delegate void LibPDSymbol(string recv, string sym)`, where `recv` is the subscribed receiver name, and `sym` is the symbol value.
-- `public static event LibPDList List`: Delegate for Pd bang messages, defined by `public delegate void LibPDList(string recv, object[] args)`, where `recv` is the subscribed receiver name, and `args` is the list value as an array of floats and strings.
+- `public static event LibPDList List`: Delegate for Pd list messages, defined by `public delegate void LibPDList(string recv, object[] args)`, where `recv` is the subscribed receiver name, and `args` is the list value as an array of floats and strings.
 - `public static event LibPDMessage Message`: Delegate for Pd bang messages, defined by `public delegate void LibPDMessage(string recv, string msg, object[] args)`, where `recv` is the subscribed receiver name, `msg` is the name of the message and `args` the list value as an array of floats and strings.
 
 ### Accessing Arrays in Pd
