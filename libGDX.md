@@ -2,5 +2,6 @@
 
 For the time being, this page is just an unstructured collection of links to various posts and resources related to libpd and libGDX.
 
-[gdx-pd](https://github.com/mgsx-dev/gdx-pd)  
+[gdx-pd](https://github.com/mgsx-dev/gdx-pd)
+
 [pd-for-libgdx](https://github.com/manhluong/pd-for-libgdx) by Luong Bui (old)
