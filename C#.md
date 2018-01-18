@@ -21,7 +21,7 @@ This is the main class, and the only one that can be instanciated. You should on
 - `Pd (int inputChannels, int outputChannels, int sampleRate)`: Creates a new instance of Pd with the specified number of input and output channels with the specified sample rate.
 - `Pd (int inputChannels, int outputChannels, int sampleRate, IEnumerable<string> searchPaths)`: Creates a new instance of Pd with the specified number of input and output channels with the specified sample rate, and adds the specified paths to search for patches and externals.
 
-#### Methods for Audio Processing
+#### Audio Processing
 
 - `Start ()`: Starts audio processing.
 - `Stop ()`: Stops audio processing.
@@ -43,16 +43,15 @@ This is the main class, and the only one that can be instanciated. You should on
 
 This class is used to manage Pd patches. A patch can be loaded by calling `LoadPatch (string path)` on an instance of `Pd`. Keep the instance, otherwise the GC may call `Dispose ()` and therefore close the patch.
 
-It has the following properties and methods:
-
 - `DollarZero {get;}`: Gets $0 of the patch.
 - `Dispose ()`: Closes the patch.
 
 ### Class LibPDBinding.Managed.Messaging
 
-An instance of this class is available as a property of an instance of `Pd`. If exactly one `IAtom` is sent with the `Send ()` overloads, then this atom is converted to a single symbol or float message in Pd, else a list message is sent.
+An instance of this class is available as a property of an instance of `Pd`. 
 
 #### Sending Data
+If exactly one `IAtom` is sent with the `Send ()` overloads, then this atom is converted to a single symbol or float message in Pd, else a list message is sent.
 
 - `Send (string receiver, string message, params IAtom[] atoms)`: Sends a general message to the specified receiver with a range of atoms.
 - `Send (string receiver, params IAtom[] atoms)`: Sends a message to the specified receiver with a range of atoms.
@@ -75,8 +74,6 @@ An instance of this class is available as a property of an instance of `Pd`. If 
 ### Class LibPDBinding.Managed.PdArray
 
 This class is used to access Pd arrays.	An array can be accessed by calling `GetArray (string name)` on an instance of `Pd`.
-
-It has the following properties and methods:
 
 - `Name {get;}`: Gets the name of Pd array.
 - `Size {get;}`: Gets the size of the Pd array.
