@@ -10,7 +10,106 @@ The README contains a [section on compilation](https://github.com/libpd/libpd/bl
 
 The code includes an [example of integrating LibPD with NAudio](https://github.com/libpd/libpd/tree/master/samples/csharp/naudio). This example uses LibPD as a custom `NAudio.Wave.IWaveProvider`.
 
-## The API
+## Instance Class API
+
+### Class LibPDBinding.Managed.Pd
+
+This is the main class, and the only one that can be instanciated. You should only create one instance of this class. It deviates from the C API, because you cannot set the number of channels, sample rate and search paths later.
+
+#### Constructors
+
+- `Pd (int inputChannels, int outputChannels, int sampleRate)`: Creates a new instance of Pd with the specified number of input and output channels with the specified sample rate.
+- `Pd (int inputChannels, int outputChannels, int sampleRate, IEnumerable<string> searchPaths)`: Creates a new instance of Pd with the specified number of input and output channels with the specified sample rate, and adds the specified paths to search for patches and externals.
+
+#### Methods for Audio Processing
+
+- `Start ()`: Starts audio processing.
+- `Stop ()`: Stops audio processing.
+- `Process (int ticks, short[] inBuffer, short[] outBuffer)`, `Process (int ticks, float[] inBuffer, float[] outBuffer)`, `Process (int ticks, double[] inBuffer, double[] outBuffer)`: Reads samples from the input buffer, processes them for the specified number of ticks, and writes the output to the output buffer. The input buffer must be at least of size [InputChannels] * [Blocksize] * [ticks], output buffer least of size [OutputChannels] * [Blocksize] * [ticks].
+
+#### Other Properties And Methods
+
+- `Inputs {get;}`: Gets the number of input channels.
+- `Outputs {get;}`: Gets the number of output channels.
+- `SampleRate {get;}`: Gets the sample rate.
+- `Blocksize {get;}`: Gets the blocksize.
+- `Messaging {get;}`: Gets the instance of [Messaging] for this instance.
+- `Midi {get;}`: Gets the instance of [Midi] for this instance.
+- `IsComputing {get;}`: Returns true, iff audio computing is started.
+- `LoadPatch (string path)`: Loads a patch in Pd. If no file is found at the specified path, this instance will return null.
+- `GetArray (string name)`: Gets an array in Pd.
+
+### Class LibPDBinding.Managed.Patch
+
+This class is used to manage Pd patches. A patch can be loaded by calling `LoadPatch (string path)` on an instance of `Pd`. Keep the instance, otherwise the GC may call `Dispose ()` and therefore close the patch.
+
+It has the following properties and methods:
+
+- `DollarZero {get;}`: Gets $0 of the patch.
+- `Dispose ()`: Closes the patch.
+
+### Class LibPDBinding.Managed.Messaging
+
+An instance of this class is available as a property of an instance of `Pd`. If exactly one `IAtom` is sent with the `Send ()` overloads, then this atom is converted to a single symbol or float message in Pd, else a list message is sent.
+
+#### Sending Data
+
+- `Send (string receiver, string message, params IAtom[] atoms)`: Sends a general message to the specified receiver with a range of atoms.
+- `Send (string receiver, params IAtom[] atoms)`: Sends a message to the specified receiver with a range of atoms.
+- `Send (string receiver, Bang bang)`: Sends a bang message to the specified receiver.
+
+#### Binding And Unbinding to Receivers
+
+- `Bind (string receiver)`: Sets this instance to receive messages to the specified receiver.
+- `Unbind (string receiver)`: Unsets this instance to receive messages to the specified receiver.
+
+#### Events
+
+- `Print`: Occurs, when print is called in Pd.
+- `Bang`: Occurs, when a bang is received on a subscribed receiver.
+- `Float`: Occurs, when a float message is received on a subscribed receiver.
+- `Symbol`: Occurs, when a symbol message is received on a subscribed receiver.
+- `List`: Occurs, when a list message is received on a subscribed receiver.
+- `Message`: Occurs, when a general message is received on a subscribed receiver.
+
+### Class LibPDBinding.Managed.PdArray
+
+This class is used to access Pd arrays.	An array can be accessed by calling `GetArray (string name)` on an instance of `Pd`.
+
+It has the following properties and methods:
+
+- `Name {get;}`: Gets the name of Pd array.
+- `Size {get;}`: Gets the size of the Pd array.
+- `Read (int start, int length)`: Reads values from the Pd array starting from the specified start for the specified length.
+- `Write (float[] newContent, int start, int length)`: Writes the values of the specified new content to the Pd array starting from the specified start for the specified length.
+- Resize (int length)`: Resizes the Pd array.
+
+### Class LibPDBinding.Managed.Midi
+
+An instance of this class is available as a property of an instance of `Pd`.
+
+#### Sending Data
+
+- `SendNoteOn (int channel, int pitch, int velocity)`
+- `SendProgramChange (int channel, int value)`
+- `SendControlChange (int channel, int controller, int value)`
+- `SendPitchbend (int channel, int value)`
+- `SendAftertouch (int channel, int pitch, int velocity)`
+- `SendPolyAftertouch (int channel, int pitch, int velocity)`
+- `SendMidiByte (int port, int value)`
+- `SendSysex (int port, int value)`
+
+#### Events
+
+- `NoteOn`
+- `ProgramChange`
+- `ControlChange`
+- `Pitchbend`
+- `Aftertouch`
+- `PolyAftertouch`
+- `MidiByte`
+
+## Static Class API (Obsolete)
 
 The [low level C API](libpd) has been abstracted into the static class `LibPdBinding.LibPd`. All methods are static methods on that class, properties are static properties.
 
@@ -51,7 +150,3 @@ Before receiviong messages, you must subscribe to the correspondents receiver. P
 - `public static int ArraySize(string name)`: Gets the size of the array `name`.
 - `public static int ReadArray(float[] destination, string source, int srcOffset, int n)`: Reads values from Pd array `source` into `destination`. `srcOffset` is the offset of values in the Pd array, `n` the number of values to read. Returns 0 on success. Will return a negative error code if the array in Pd does not exist or if the range given by `n` and `srcOffset` exceeds the range of the array.
 - `public static int WriteArray(string destination, int destOffset, float[] source, int n)`: Writes values from `source` into Pd array `destination`. `destOffset` is the offset of values in the Pd array, `n` the number of values to read. Returns 0 on success. Will return a negative error code if the array in Pd does not exist or if the range given by `n` and `destOffset` exceeds the range of the array.
-
-### MIDI
-
-TODO: Describe the thin wrapper.
