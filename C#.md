@@ -79,7 +79,7 @@ This class is used to access Pd arrays.	An array can be accessed by calling `Get
 - `Size {get;}`: Gets the size of the Pd array.
 - `Read (int start, int length)`: Reads values from the Pd array starting from the specified start for the specified length.
 - `Write (float[] newContent, int start, int length)`: Writes the values of the specified new content to the Pd array starting from the specified start for the specified length.
-- Resize (int length)`: Resizes the Pd array.
+- `Resize (int length)`: Resizes the Pd array.
 
 ### Class LibPDBinding.Managed.Midi
 
