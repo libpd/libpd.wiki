@@ -64,6 +64,14 @@ This essentially adds the C++ wrapper classes to your project's build files. You
 
 *Note: All libpd language wrappers require the core libpd C library to function.*
 
+## iOS Notes
+
+### HAVE_LIBDL
+
+Apple forbids applications which allow dynamic linking which includes libpd's external object loading code. By default, the libpd.xcodeproj does *not* set the Pd `HAVE_LIBDL` compiler flag which is required to compile the object loader. If you manage your Xcode project manually, make sure you do *not* add this flag to your compiler options, otherwise your app may be rejected by Apple ala:
+
+>...your app uses or references non-public APIs, which is not permitted on the App Store. Specifically, your app's PdBase class (which appears, but is not guaranteed, to be part of the Pure Data libpd library) implements the non-public selector _setup from the CoreSpeech.framework. It would be appropriate to remove this reference before resubmitting for review. 
+
 ## Related Info
 
 * [Dr. Rafael Hernandez's Learning libPD for iOS video series](https://www.youtube.com/watch?v=uOdt-2Byj20&list=PLn3ODBv0ka5jDXKS374IhS95GeXp4sTGt&index=1)
