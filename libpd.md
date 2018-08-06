@@ -241,6 +241,8 @@ Note that we need to check for both floats and symbols (i.e., the second if-stat
 
 Signature for typed message hooks; a message like **[;foo bar 1 2 a b(** will trigger a function call like `libpd_messagehook("foo", "bar", 4, argv)`.
 
+_Note: In general, avoid setting the various hook functions while Pd's DSP is running._
+
 ## Accessing arrays in Pd
 
 libpd provides limited access to arrays in Pd.  In particular, it offers a pair of functions modeled after `memcpy` for reading from and writing to arrays in Pd.  Unlike `memcpy`, however, these functions perform as much sanity checking as possible; they will return an error code if client code attempts to reach beyond the bounds of the arrays in Pd.  Bounds of the client arrays are not checked; those are the responsibility of the client code.
