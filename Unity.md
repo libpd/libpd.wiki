@@ -17,3 +17,5 @@ For the time being, this page is just an unstructured collection of links to var
 [UnityLibPD](https://github.com/etienne-p/UnityLibPD) by Etienne Cella
 
 [UnityLibpd](https://github.com/Wilsonwaterfish/UnityLibpd) by Wing Sang Wong
+
+[UnityPD](https://github.com/playdots/UnityPd) by Eddie Cameron
