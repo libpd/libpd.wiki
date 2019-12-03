@@ -22,16 +22,17 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 
 Optional build defines:
 
-    -DHAVE_LIBDL -DLIBPD_EXTRA
+    -DHAVE_LIBDL -DLIBPD_EXTRA -DPDINSTANCE
 
 * `HAVE_LIBDL`: support precompiled pure data external dynamic library loading, requires linking libdl via `-ldl`
 * `LIBPD_EXTRA`: init pure-data/extra externals in libpd_init(), requires building libpd with the externals source files
+* `PDINSTANCE`: compile with multi-instance support
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
 
 ### libpd in Xcode
 
-If you're building libpd in Xcode manually, you will need to add `-DHAVE_ALLOCA_H` as well:
+If you are building libpd in Xcode manually, you will need to add `-DHAVE_ALLOCA_H` as well:
 
     -DPD -DHAVE_UNISTD_H -DUSEAPI_DUMMY -DHAVE_ALLOCA_H
 
@@ -205,18 +206,15 @@ Pointer to the function that is called when Pd wants to send a bang to libpd; `N
 
 Signature for bang hooks; the parameter source is the symbol that received the message.
 
-*
-`t_libpd_floathook libpd_floathook`
+* `t_libpd_floathook libpd_floathook`
 
 `typedef (*t_libpd_floathook)(const char *source, float value)`
 
-* 
-`t_libpd_symbolhook libpd_symbolhook`
+* `t_libpd_symbolhook libpd_symbolhook`
 
 `typedef (*t_libpd_symbolhook)(const char *source, const char *symbol)`
 
-*
-`t_libpd_listhook libpd_listhook`
+* `t_libpd_listhook libpd_listhook`
 
 `typedef (*t_libpd_listhook)(const char *source, int argc, t_atom *argv)`
 
