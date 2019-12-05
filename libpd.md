@@ -43,46 +43,46 @@ These flags are set in the "Other C Flags" in libpd.xcodeproj.
 
 ## Initializing Pd
 
-* `void libpd_init()`
+* `void libpd_init()`  
 Initialize libpd.  It is safe to call this more than once. Note that this function sets up signal handling so that floating point exceptions (SIGFPE) will be ignored.  The goal is to make sure that bad Pd patches cannot cause a crash by dividing by zero.  If you want to handle SIGFPE in your code, you can install a handler after calling `libpd_init()`.
 
-* `void libpd_clear_search_path()`
+* `void libpd_clear_search_path()`  
 Clear the Pd search path, i.e. the path where Pd looks for abstractions and externals. Clearing the search path is usually unnecessary because libpd_init() already takes care of this.
 
-* `void libpd_add_to_search_path(const char *path)`
+* `void libpd_add_to_search_path(const char *path)`  
 Add path to the Pd search path. Relative paths are relative to the current working directory of the program.
 
 Noter: Unlike desktop Pd, libpd only looks at the search path; the extra path is not used.
 
 ## Opening patches
 
-* `void *libpd_openfile(const char *name, const char *dir)`
+* `void *libpd_openfile(const char *name, const char *dir)`  
 Open a patch and return an opaque pointer that serves as a handle to the patch; returns NULL on failure.  The handle is useful for closing the patch and for getting its $0 id.
 
-* `void libpd_closefile(void *p)`
+* `void libpd_closefile(void *p)`  
 Close the patch corresponding to the patch handle pointer.
 
-* `int libpd_getdollarzero(void *p)`
+* `int libpd_getdollarzero(void *p)`  
 Return the $0 tag of the patch corresponding to the patch handle pointer.
 
 ## Audio processing with Pd
 
-* `int libpd_blocksize()`
+* `int libpd_blocksize()`  
 Return the block size of Pd (default 64).  Pd computes audio in ticks of 64 frames at a time.
 
-* `int libpd_init_audio(int inChannels, int outChannels, int sampleRate)`
+* `int libpd_init_audio(int inChannels, int outChannels, int sampleRate)`  
 Initialize audio rendering for the given number of input/output channels and sample rate.  The return value is 0 if and only if the initialization of Pd succeeded.
 
-* `int libpd_process_float(int ticks, const float *inBuffer, float *outBuffer)`
+* `int libpd_process_float(int ticks, const float *inBuffer, float *outBuffer)`  
 Read one buffer of input samples from `inBuffer`, process them with Pd, and write one buffer of output samples to `outBuffer`.  In order to reduce the overhead of functions calls, libpd offers the option of processing more than one Pd tick per audio rendering call.  For minimal latency, choose one tick.  If you run into performance issues, try a larger number.  The size of each buffer must be the product of the number of channels, the number of ticks, and the number of samples per tick.  (The number of samples per tick is the value returned by `libpd_blocksize()`, i.e. 64.)  Samples will be interleaved in the buffer, i.e. if there are two input channels, then `inBuf[0]` is the first sample for the left channel, `inBuffer[1]` is the first sample for the right channel, `inBuffer[2]` is the second sample for the left channel, etc.  The return value is 0 if and only if the call succeeded.
 
-* `int libpd_process_double(int ticks, const double *inBuffer, double *outBuffer)`
+* `int libpd_process_double(int ticks, const double *inBuffer, double *outBuffer)`  
 Like `libpd_process_float`, but with double precision.
 
-* `int libpd_process_short(int ticks, const short *inBuffer, short *outBuffer)`
+* `int libpd_process_short(int ticks, const short *inBuffer, short *outBuffer)`  
 Like `libpd_process_float`, but with short samples.  Float samples from Pd are converted to shorts by multiplying by 32767 and casting to short.  For efficiency reasons, this method does not clip the input.  If the float samples from Pd are outside the interval [-1, 1], then the converted short samples will be garbage.  If you expect samples outside of [-1, 1], you need to clip them yourself in your Pd patch.
 
-* `int libpd_process_raw(const float *inBuffer, float *outBuffer)`
+* `int libpd_process_raw(const float *inBuffer, float *outBuffer)`  
 Process one Pd tick and copy the contents of the buffers directly to/from Pd, without striping.  In other words, the channels will be stacked rather than interleaved in inBuffer and outBuffer.
 
 Note that libpd does not provide any timing functionality of its own.  It only keeps track of time in terms of the number of Pd ticks that have been processed.  Calling the process function at the right times is the responsibility of the client.
@@ -97,7 +97,7 @@ Return the size of the given array, or a negative error code if the array doesn'
 * `int libpd_read_array(float *dest, const char *name, int offset, int n)`  
 Read n values of a named source array and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
 
-* `int libpd_write_array(const char *name, int offset, float *src, int n)`
+* `int libpd_write_array(const char *name, int offset, float *src, int n)`  
 Read n values from the float array src and write them to a named destination array.  Range checks and error codes as above.
 
 ## Sending messages to Pd
@@ -106,30 +106,30 @@ Messages from libpd are received by Pd at the beginning of the next tick, i.e.: 
 
 Simple messages (bang, float, symbol) are sent to Pd with a single function call.
 
-* `int libpd_bang(const char *recv)`
+* `int libpd_bang(const char *recv)`  
 Send a bang to the destination receiver, i.e. `libpd_bang("foo")` acts like a bang sent
 to **[s foo]** in Pd.
 
-* `int libpd_float(const char *recv, float x)`
+* `int libpd_float(const char *recv, float x)`  
 Send a float to the destination receiver.  The return value is 0 if and only if the call succeeded.
 
-* `int libpd_symbol(const char *recv, const char *symbol)`
+* `int libpd_symbol(const char *recv, const char *symbol)`  
 Send a symbol to the destination receiver.  The return value is 0 if and only if the call succeeded.
 
 ### Sending compound messages: Simple approach for wrapping
 
 There are two ways to send compound (i.e., list or typed) messages to libpd.  The simple approach consists of a sequence of function calls that are easily wrapped for use with other languages, such as Java or Objective-C.
 
-* `int libpd_start_message(int maxlen)`
+* `int libpd_start_message(int maxlen)`  
 Initiate the composition of a new list or typed message.  The length argument indicates an upper bound for the number of elements in the compound message, and the return value is a status code that is zero on success, or nonzero if the length is too large.  Note:  You have to start each list or typed message with libpd_start_message, but you don't have to finish it; it's okay to abandon a message without further cleanup.  Also, since the length argument is an upper bound, it's okay to request more elements up front than you will actually use in the end.
 
-* `void libpd_add_float(float x)`
+* `void libpd_add_float(float x)`  
 Add a float to the current message
 
-* `void libpd_add_symbol(const char *symbol)`
+* `void libpd_add_symbol(const char *symbol)`  
 Add a symbol to the current message
 
-* `int libpd_finish_list(const char *recv)`
+* `int libpd_finish_list(const char *recv)`  
 Finish a list message and send it to the destination receiver.  For instance, the behavior of **[; foo 1 2 a(** is achieved with
 ```c
 if (libpd_start_message(16)) { // request space for 16 elements
@@ -142,7 +142,7 @@ libpd_finish_list("foo");
 ```
 The return value is 0 if and only if the call succeeded.  Note that we requested 16 elements, but we used only three.  That's perfectly fine.
 
-* `int libpd_finish_message(const char *recv, const char *symbol)`
+* `int libpd_finish_message(const char *recv, const char *symbol)`  
 Finish a typed message and send it to the destination receiver, with the message name given by the symbol argument.  For instance, the effect of **[; pd dsp 1(** is achieved with 
 ```c
 if (libpd_start_message(16)) { // request space for 16 elements
@@ -157,16 +157,16 @@ The return value is 0 if and only if the call succeeded.  Note that libpd will l
 
 A slightly more flexible approach to compound messages allows client code to assemble a compound message in an array of type `t_atom[]`.  The client code is responsible for managing the array, but the libpd API protects client code from the internals of `t_atom` by providing convenience functions that manipulate instances of `t_atom`.
 
-* `void libpd_set_float(t_atom *a, float x)`
+* `void libpd_set_float(t_atom *a, float x)`  
 Write a float value to the given atom.
 
-* `void libpd_set_symbol(t_atom *a, const char *symbol)`
+* `void libpd_set_symbol(t_atom *a, const char *symbol)`  
 Write a symbol value to the given atom.
 
-* `int libpd_list(const char *recv, int argc, t_atom *argv)`
+* `int libpd_list(const char *recv, int argc, t_atom *argv)`  
 Send a list given by a length and an array of atoms to the given destination receiver.  The return value is zero on success, or a negative error code otherwise.
 
-* `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv)`
+* `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv)`  
 Send a typed message to the given destination receiver.  The return value is zero on success, or a negative error code otherwise.
 
 For example, the typed message `[; foo bar 3.14 zzz(` would be encoded like this:
@@ -190,31 +190,24 @@ Delete the object referred to by the pointer `p`.  This is mostly intended for r
 
 Once the client has subscribed to messages sent to one or more symbols, libpd will try to call the corresponding message hooks.  A subscription to print messages is automatic.  In order to receive print messages from Pd, client code must define a function with the right signature and assign its pointer to `libpd_printhook`.  In order to receive bangs, define the right kind of function and assign it to `libpd_banghook`, etc.
 
-* `t_libpd_printhook libpd_printhook`
-
-Pointer to the function that is called when Pd wants to print; NULL by default.
-
-`typedef (*t_libpd_printhook)(const char *s)`
-
+* `t_libpd_printhook libpd_printhook`  
+Pointer to the function that is called when Pd wants to print; NULL by default.  
+`typedef (*t_libpd_printhook)(const char *s)`  
 Signature for print hooks; the argument s is the string to be printed.
 
-* `t_libpd_banghook libpd_banghook`
-
-Pointer to the function that is called when Pd wants to send a bang to libpd; `NULL` by default.  If the client has subscribed to the symbol foo with `libpd_bind`, then a bang sent with **[s foo]** will result in the function call `libpd_banghook("foo")`.
-
-`typedef (*t_libpd_banghook)(const char *recv)`
-
+* `t_libpd_banghook libpd_banghook`  
+Pointer to the function that is called when Pd wants to send a bang to libpd; `NULL` by default.  If the client has subscribed to the symbol foo with `libpd_bind`, then a bang sent with **[s foo]** will result in the function call `libpd_banghook("foo")`.  
+`typedef (*t_libpd_banghook)(const char *recv)`  
 Signature for bang hooks; recv is the name of the source receiver.
 
-* `t_libpd_floathook libpd_floathook`
+* `t_libpd_floathook libpd_floathook`  
 `typedef (*t_libpd_floathook)(const char *recv, float value)`
 
-* `t_libpd_symbolhook libpd_symbolhook`
+* `t_libpd_symbolhook libpd_symbolhook`  
 `typedef (*t_libpd_symbolhook)(const char *recv, const char *symbol)`
 
-* `t_libpd_listhook libpd_listhook`
-`typedef (*t_libpd_listhook)(const char *recv, int argc, t_atom *argv)`
-
+* `t_libpd_listhook libpd_listhook`  
+`typedef (*t_libpd_listhook)(const char *recv, int argc, t_atom *argv)`  
 Signature for list hooks.  Argument argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one:
 ```c
 int i;
@@ -235,27 +228,26 @@ for (i = 0; i < argc; i++) {
 Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
 
 * `t_libpd_messagehook libpd_messagehook`  
-`typedef (*t_libpd_messagehook)(const char *recv, const char *symbol, int argc, t_atom *argv)`
-
+`typedef (*t_libpd_messagehook)(const char *recv, const char *symbol, int argc, t_atom *argv)`  
 Signature for typed message hooks; a message like **[; foo bar 1 2 a b(** will trigger a function call like `libpd_messagehook("foo", "bar", 4, argv)`.
 
 _Note: In general, avoid setting the various hook functions while Pd's DSP is running._
 
 For easier access to the list elements provided by libpd_listhook and libpd_messagehook, a set of atom accessors is provided:
 
-* `int libpd_is_float(t_atom *a)`
+* `int libpd_is_float(t_atom *a)`  
 Returns 1 if the atom is a float type, otherwise 0. Does *not* perform a NULL check.
 
-* `int libpd_is_symbol(t_atom *a)`
+* `int libpd_is_symbol(t_atom *a)`  
 Returns 1 if the atom is a symbol type, otherwise 0. Does *not* perform a NULL check.
 
-* `float libpd_get_float(t_atom *a)`
+* `float libpd_get_float(t_atom *a)`  
 Get the atom's float value. Does *not* perform any NULL or type checks.
 
-* `const char *libpd_get_symbol(t_atom *a)`
+* `const char *libpd_get_symbol(t_atom *a)`  
 Get the atom's symbol value. Does *not* perform any NULL or type checks.
 
-* `t_atom *libpd_next_atom(t_atom *a)`
+* `t_atom *libpd_next_atom(t_atom *a)`  
 Increment and return the next atom in a vector or NULL, assuming the atom vector is NULL-terminated. (It should be!).
 
 ## MIDI support in libpd
