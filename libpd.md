@@ -22,11 +22,12 @@ libpd itself is "pure C" and only requires a C compiler. You will, however, need
 
 Optional build defines:
 
-    -DHAVE_LIBDL -DLIBPD_EXTRA -DPDINSTANCE
+    -DHAVE_LIBDL -DLIBPD_EXTRA -DPDINSTANCE -DPDTHREADS
 
 * `HAVE_LIBDL`: support precompiled pure data external dynamic library loading, requires linking libdl via `-ldl`
 * `LIBPD_EXTRA`: init pure-data/extra externals in libpd_init(), requires building libpd with the externals source files
 * `PDINSTANCE`: compile with multi-instance support
+* `PDPERTHREADS`: compile with per-thread storage for global variables, required for multi-instance support
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
 
@@ -156,16 +157,16 @@ The return value is 0 if and only if the call succeeded.  Note that libpd will l
 
 A slightly more flexible approach to compound messages allows client code to assemble a compound message in an array of type `t_atom[]`.  The client code is responsible for managing the array, but the libpd API protects client code from the internals of `t_atom` by providing convenience functions that manipulate instances of `t_atom`.
 
-* `void libpd_set_float(t_atom *a, float x);`
+* `void libpd_set_float(t_atom *a, float x)`
 Write a float value to the given atom.
 
-* `void libpd_set_symbol(t_atom *a, const char *symbol);`
+* `void libpd_set_symbol(t_atom *a, const char *symbol)`
 Write a symbol value to the given atom.
 
-* `int libpd_list(const char *recv, int argc, t_atom *argv);`
+* `int libpd_list(const char *recv, int argc, t_atom *argv)`
 Send a list given by a length and an array of atoms to the given destination receiver.  The return value is zero on success, or a negative error code otherwise.
 
-* `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv);`
+* `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv)`
 Send a typed message to the given destination receiver.  The return value is zero on success, or a negative error code otherwise.
 
 For example, the typed message `[; foo bar 3.14 zzz(` would be encoded like this:
@@ -283,42 +284,91 @@ Note that the last three functions, `libpd_midibyte`, `libpd_sysex`, and `libpd_
 
 In order to receive MIDI events from Pd, implement functions matching the appropriate signatures and assign them to the desired callback hooks.  Arguments are guaranteed to be in range; if a Pd patch sends invalid arguments to a MIDI output object, libpd will clamp them to the appropriate range before invoking callback hooks.
 
-* `t_libpd_noteonhook libpd_noteonhook;`  
-`typedef void (*t_libpd_noteonhook)(int channel, int pitch, int velocity);`
+* `t_libpd_noteonhook libpd_noteonhook`  
+`typedef void (*t_libpd_noteonhook)(int channel, int pitch, int velocity)`
 
-* `t_libpd_controlchangehook libpd_controlchangehook;`  
-`typedef void (*t_libpd_controlchangehook)(int channel, int controller, int value);`
+* `t_libpd_controlchangehook libpd_controlchangehook`  
+`typedef void (*t_libpd_controlchangehook)(int channel, int controller, int value)`
 
-* `t_libpd_programchangehook libpd_programchangehook;`  
-`typedef void (*t_libpd_programchangehook)(int channel, int program);`
+* `t_libpd_programchangehook libpd_programchangehook`  
+`typedef void (*t_libpd_programchangehook)(int channel, int program)`
 
-* `t_libpd_pitchbendhook libpd_pitchbendhook;`  
-`typedef void (*t_libpd_pitchbendhook)(int channel, int value);`
+* `t_libpd_pitchbendhook libpd_pitchbendhook`  
+`typedef void (*t_libpd_pitchbendhook)(int channel, int value)`
 
-* `t_libpd_aftertouchhook libpd_aftertouchhook;`  
-`typedef void (*t_libpd_aftertouchhook)(int channel, int value);`
+* `t_libpd_aftertouchhook libpd_aftertouchhook`  
+`typedef void (*t_libpd_aftertouchhook)(int channel, int value)`
 
-* `t_libpd_polyaftertouchhook libpd_polyaftertouchhook;`  
-`typedef void (*t_libpd_polyaftertouchhook)(int channel, int pitch, int value);`
+* `t_libpd_polyaftertouchhook libpd_polyaftertouchhook`  
+`typedef void (*t_libpd_polyaftertouchhook)(int channel, int pitch, int value)`
 
-* `t_libpd_midibytehook libpd_midibytehook;`  
-`typedef void (*t_libpd_midibytehook)(int port, int value);`  
+* `t_libpd_midibytehook libpd_midibytehook`  
+`typedef void (*t_libpd_midibytehook)(int port, int value)`  
 
 Note: There seems to be a slight asymmetry in the behavior of MIDI functions; incoming MIDI messages with invalid arguments are rejected, while invalid outgoing arguments are clamped to the appropriate range.  The reason is that each side is as strict as seems reasonable.  Incoming messages come from a language like C or Java where it's easy to handle error conditions, and so libpd will just return an error code if it gets bad arguments.  Outgoing messages come from a Pd patch where range and error checking is more cumbersome, and so libpd is more lenient in this case. 
 
-### Difference in [midiin] functionality compared to pd-vanilla
+### Difference in [midiin] functionality compared to Pd vanilla
 
 Note that libpd doesn't do any internal midi byte parsing. This means that the **[midiin]** object in libpd works differently than the pd-vanilla one. For example, while in pd-vanilla **[noteon]** messages will also be received by **[notein]** *and* **[midiin]**, in libpd only data sent using `libpd_midibyte` will be received by the **[midiin]** object.
+
+## GUI
+
+libpd can initiate communication with a desktop Pd GUI instance in order to see and edit patches running inside a libpd instance in real time. Essentially, libpd needs to know where the desktop Pd version is installed and can then start the GUI, similar to how starting desktop Pd's core `bin/pd` executable will autostart the GUI.
+
+* `int libpd_start_gui(char *path)`
+Open the current patches within a Pd vanilla GUI. This requires the path to Pd's main folder that contains bin/, tcl/, etc. For a macOS .app bundle, this is /path/to/Pd-#.#-#.app/Contents/Resources. Returns 0 on success.
+
+* `void libpd_stop_gui(void)`
+Stops the Pd vanilla GUI currently connected with the libpd instance.
+
+* `void libpd_poll_gui(void)`
+Call this to manually update and handle any GUI messages. This is called automatically when using a libpd_process function. Note, this also facilitates network message processing, etc so it can be useful to call repeatedly when idle for more throughput.
+
+## Multiple Instances
+
+libpd can support multiple instances when compiled with the PDINSTANCE and PDTHREADS defines. An "instance" is essentially an enclosed pd environment with it's own patches, audio i/o, and messaging.
+
+Basic usage is to create an instance, then set the current instance to use when making libpd API calls. The t_pdinstance type is an instance pointer handle.
+
+* `t_pdinstance *libpd_new_instance(void)`
+Create a new pd instance and returns an instance pointer handle or NULL when libpd is not compiled with PDINSTANCE.
+
+* `void libpd_set_instance(t_pdinstance *p)`
+Set the current pd instance. Subsequent libpd calls will then affect this instance only. This does nothing when libpd is not compiled with PDINSTANCE.
+
+* `void libpd_free_instance(t_pdinstance *p)`
+Free a pd instance. Does nothing when libpd is not compiled with PDINSTANCE
+
+* `t_pdinstance *libpd_this_instance(void)`
+Get the current pd instance. Should always return a valid instance, regardless if libpd is compiled with PDINSTANCE or not.
+
+* `t_pdinstance *libpd_get_instance(int index)`
+Get a pd instance by index. Returns NULL if the index is out of bounds or "this" instance when libpd is not compiled with PDINSTANCE.
+
+* `int libpd_num_instances(void)`
+Get the number of pd instances. Returns 1 when libpd is not compiled with PDINSTANCE.
+
+## Log Level
+
+It may be useful to see the internal verbose printing from a pd instance, especially when debugging path or external loading issues.
+
+* `void libpd_set_verbose(int verbose)`
+Set verbose print state, either 0 or 1.
+
+* `int libpd_get_verbose(void)`
+Get the verbose print state, either 0 or 1.
+
+###
 
 ## Using Pd in a threaded context
 
 ### libpd
 
-As of version 0.11.0, the base libpd itself is thread-safe through the usage of Pd global lock mechanism and instance-specific data is declared "per thread."
+As of version 0.11.0, the base libpd itself is thread-safe through the usage of Pd global lock mechanism and instance-specific data is declared "per thread" when compiled with the PDTHREADS define.
 
 ### libpd_queued
 
-libpd_queued is a ringbuffer wrapper layer around the base libpd callbacks and is designed to be used in threaded contexts. Essentially, it intercepts messages and adds them to a ringbuffer, which you later on process manually.
+libpd_queued is a ringbuffer wrapper layer around the base libpd callbacks and is designed to be used in threaded contexts. Essentially, it intercepts messages and adds them to a ringbuffer, which you later on process manually. This adds flexibility for when to process recieved messages at the cost of some additional latency.
 
 It is found in `libpd_wrapper/util/z_queued.h`.
 
