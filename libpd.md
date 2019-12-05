@@ -130,7 +130,7 @@ Add a float to the current message
 Add a symbol to the current message
 
 * `int libpd_finish_list(const char *recv)`  
-Finish a list message and send it to the destination receiver.  For instance, the behavior of **[; foo 1 2 a(** is achieved with
+Finish a list message and send it to the destination receiver.  For instance, the behavior of **[; foo 1 2 a(** is achieved with  
 ```c
 if (libpd_start_message(16)) { // request space for 16 elements
   // handle allocation failure, very unlikely in this case
@@ -139,18 +139,18 @@ libpd_add_float(1);
 libpd_add_float(2);
 libpd_add_symbol("a");
 libpd_finish_list("foo");
-```
+```  
 The return value is 0 if and only if the call succeeded.  Note that we requested 16 elements, but we used only three.  That's perfectly fine.
 
 * `int libpd_finish_message(const char *recv, const char *symbol)`  
-Finish a typed message and send it to the destination receiver, with the message name given by the symbol argument.  For instance, the effect of **[; pd dsp 1(** is achieved with 
-```c
+Finish a typed message and send it to the destination receiver, with the message name given by the symbol argument.  For instance, the effect of **[; pd dsp 1(** is achieved with  
+```c  
 if (libpd_start_message(16)) { // request space for 16 elements
   // handle allocation failure, very unlikely in this case
 }
 libpd_add_float(1); // we're actually using only one element here
 libpd_finish_message("pd", "dsp");
-```
+```  
 The return value is 0 if and only if the call succeeded.  Note that libpd will let you send a typed message of arbitrary length, but Pd itself will currently only handle typed messages with up to four arguments.
 
 ### Sending compound messages: Flexible approach
@@ -169,8 +169,8 @@ Send a list given by a length and an array of atoms to the given destination rec
 * `int libpd_message(const char *recv, const char *msg, int argc, t_atom *argv)`  
 Send a typed message to the given destination receiver.  The return value is zero on success, or a negative error code otherwise.
 
-For example, the typed message `[; foo bar 3.14 zzz(` would be encoded like this:
-```c
+For example, the typed message `[; foo bar 3.14 zzz(` would be encoded like this:  
+```c  
 t_atom v[2];
 libpd_set_float(v, 3.14);
 libpd_set_symbol(v + 1, "zzz");
@@ -208,7 +208,7 @@ Signature for bang hooks; recv is the name of the source receiver.
 
 * `t_libpd_listhook libpd_listhook`  
 `typedef (*t_libpd_listhook)(const char *recv, int argc, t_atom *argv)`  
-Signature for list hooks.  Argument argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one:
+Signature for list hooks.  Argument argc is the length of the list, and the vector argv contains the list elements.  In order to evaluate to list for further processing, you probably want to use a loop like this one:  
 ```c
 int i;
 for (i = 0; i < argc; i++) {
@@ -224,7 +224,7 @@ for (i = 0; i < argc; i++) {
     // pd pointer type? ignore, currently unsupported
   }
 }
-```
+```  
 Note that we need to check for both floats and symbols (i.e., the second if-statement is not redundant) because atoms can also be of pointer type, which is not supported by libpd.
 
 * `t_libpd_messagehook libpd_messagehook`  
@@ -307,13 +307,13 @@ Note that libpd doesn't do any internal midi byte parsing. This means that the *
 
 libpd can initiate communication with a desktop Pd GUI instance in order to see and edit patches running inside a libpd instance in real time. Essentially, libpd needs to know where the desktop Pd version is installed and can then start the GUI, similar to how starting desktop Pd's core `bin/pd` executable will autostart the GUI.
 
-* `int libpd_start_gui(char *path)`
+* `int libpd_start_gui(char *path)`  
 Open the current patches within a Pd vanilla GUI. This requires the path to Pd's main folder that contains bin/, tcl/, etc. For a macOS .app bundle, this is `/path/to/Pd-#.#-#.app/Contents/Resources`. Returns 0 on success.
 
-* `void libpd_stop_gui(void)`
+* `void libpd_stop_gui(void)`  
 Stops the Pd vanilla GUI currently connected with the libpd instance.
 
-* `void libpd_poll_gui(void)`
+* `void libpd_poll_gui(void)`  
 Call this to manually update and handle any GUI messages. This is called automatically when using a libpd_process function. Note, this also facilitates network message processing, etc so it can be useful to call repeatedly when idle for more throughput.
 
 ## Multiple Instances
@@ -322,32 +322,32 @@ libpd can support multiple instances when compiled with the PDINSTANCE and PDTHR
 
 Basic usage is to create an instance, then set the current instance to use when making libpd API calls. The t_pdinstance type is an instance pointer handle.
 
-* `t_pdinstance *libpd_new_instance(void)`
+* `t_pdinstance *libpd_new_instance(void)`  
 Create a new pd instance and returns an instance pointer handle or NULL when libpd is not compiled with PDINSTANCE.
 
-* `void libpd_set_instance(t_pdinstance *p)`
+* `void libpd_set_instance(t_pdinstance *p)`  
 Set the current pd instance. Subsequent libpd calls will then affect this instance only. This does nothing when libpd is not compiled with PDINSTANCE.
 
-* `void libpd_free_instance(t_pdinstance *p)`
+* `void libpd_free_instance(t_pdinstance *p)`  
 Free a pd instance. Does nothing when libpd is not compiled with PDINSTANCE
 
-* `t_pdinstance *libpd_this_instance(void)`
+* `t_pdinstance *libpd_this_instance(void)`  
 Get the current pd instance. Should always return a valid instance, regardless if libpd is compiled with PDINSTANCE or not.
 
-* `t_pdinstance *libpd_get_instance(int index)`
+* `t_pdinstance *libpd_get_instance(int index)`  
 Get a pd instance by index. Returns NULL if the index is out of bounds or "this" instance when libpd is not compiled with PDINSTANCE.
 
-* `int libpd_num_instances(void)`
+* `int libpd_num_instances(void)`  
 Get the number of pd instances. Returns 1 when libpd is not compiled with PDINSTANCE.
 
 ## Log Level
 
 It may be useful to see the internal verbose printing from a pd instance, especially when debugging path or external loading issues.
 
-* `void libpd_set_verbose(int verbose)`
+* `void libpd_set_verbose(int verbose)`  
 Set verbose print state, either 0 or 1.
 
-* `int libpd_get_verbose(void)`
+* `int libpd_get_verbose(void)`  
 Get the verbose print state, either 0 or 1.
 
 ###
