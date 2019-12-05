@@ -316,7 +316,7 @@ Note that libpd doesn't do any internal midi byte parsing. This means that the *
 libpd can initiate communication with a desktop Pd GUI instance in order to see and edit patches running inside a libpd instance in real time. Essentially, libpd needs to know where the desktop Pd version is installed and can then start the GUI, similar to how starting desktop Pd's core `bin/pd` executable will autostart the GUI.
 
 * `int libpd_start_gui(char *path)`
-Open the current patches within a Pd vanilla GUI. This requires the path to Pd's main folder that contains bin/, tcl/, etc. For a macOS .app bundle, this is /path/to/Pd-#.#-#.app/Contents/Resources. Returns 0 on success.
+Open the current patches within a Pd vanilla GUI. This requires the path to Pd's main folder that contains bin/, tcl/, etc. For a macOS .app bundle, this is `/path/to/Pd-#.#-#.app/Contents/Resources`. Returns 0 on success.
 
 * `void libpd_stop_gui(void)`
 Stops the Pd vanilla GUI currently connected with the libpd instance.
