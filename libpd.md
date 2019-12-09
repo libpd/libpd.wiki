@@ -28,6 +28,7 @@ Optional build defines:
 * `LIBPD_EXTRA`: init pure-data/extra externals in libpd_init(), requires building libpd with the externals source files
 * `PDINSTANCE`: compile with multi-instance support
 * `PDPERTHREADS`: compile with per-thread storage for global variables, required for multi-instance support
+* `PD_LONGINTTYPE`: set the default long integer type, for Windows 64 set this to "long long"
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
 
