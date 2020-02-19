@@ -25,7 +25,7 @@ libpd_init();
 zexy_setup();
 ~~~
 
-If all goes well, you should see some sort of print from the library as it initializes:
+If all goes well, you may see some sort of print from the library as it initializes and objects for the library should be available:
 ~~~
 [zexy] part of zexy-2.2.3 (compiled: Aug  7 2011)
 	Copyright (l) 1999-2008 IOhannes m zmölnig, forum::für::umläute & IEM
@@ -35,6 +35,8 @@ If all goes well, you should see some sort of print from the library as it initi
 	Copyright (l) 1999-2008 IOhannes m zmölnig, forum::für::umläute & IEM
 ...
 ~~~
+
+_Note: Not all external libraries have a setup print._
 
 Forward declaring the external setup function
 ---------------------------------------------
