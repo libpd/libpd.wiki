@@ -19,3 +19,5 @@ For the time being, this page is just an unstructured collection of links to var
 [UnityLibpd](https://github.com/Wilsonwaterfish/UnityLibpd) by Wing Sang Wong
 
 [UnityPD](https://github.com/playdots/UnityPd) by Eddie Cameron
+
+[LibPdIntegration](https://github.com/LibPdIntegration) by Niall Moody
