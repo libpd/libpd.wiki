@@ -20,6 +20,6 @@ UnityLibpd ([Deadlink](https://github.com/Wilsonwaterfish/UnityLibpd)) by Wing S
 
 [UnityPD](https://github.com/playdots/UnityPd) by Eddie Cameron
 
-[libpd4unity-starter](https://github.com/irllabs/libpd4unity-starter)
+[libpd4unity-starter](https://github.com/irllabs/libpd4unity-starter) by batchku
 
 [LibPdIntegration](https://github.com/LibPdIntegration) by Niall Moody
