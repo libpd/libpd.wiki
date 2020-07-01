@@ -15,6 +15,7 @@ Working with libpd in various environments/frameworks:
 * [Using libpd with Lua / Löve2D](lua)
 * [Using libpd with libGDX](libGDX)
 * [ofxPd: OpenFrameworks addon](https://github.com/danomatika/ofxPd)
+* [libpd backend in VCVRack Prototype Module](https://github.com/VCVRack/VCV-Prototype)
 
 Language/platform specific build info:
 
