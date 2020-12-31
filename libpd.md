@@ -2,6 +2,8 @@
 
 This page describes the low-level C API of libpd.  There are separate pages for the language wrappers: [Java](/libpd/libpd/wiki/java), [C++](/libpd/libpd/wiki/cpp), [Objective-C](/libpd/libpd/wiki/objc), etc.
 
+_Note: As of libpd 0.12.0, API documentation is now also found in the [z_libpd.h header](https://github.com/libpd/libpd/blob/master/libpd_wrapper/z_libpd.h)._
+
 ## Introduction
 
 Fundamentally, the heart and soul of a DSP library is a rendering callback that takes input samples and computes output samples.  Samples go in, magic happens, samples come out.  That's signal processing in its purest form.  In Pure Data, this functionality is intermingled with driver code.  The main purpose of libpd is to liberate raw audio rendering from audio drivers and MIDI drivers.
