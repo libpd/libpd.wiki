@@ -17,19 +17,11 @@ Most of the methods in PdBase are straightforward wrappers of functions in the u
 
 Receive messages through a subclass of the PdReceiver abstract class and then implement the callback functions for receiving message types aka `receiveBang`, `receiveFloat`, `receiveList`, etc. Create an instance of this class and then set it as the libpd receiver via `PdBase::setReceiver()`. The same is true for receiving MIDI data via the PdMidiReceiver abstract class and `PdBase::setMidiReceiver` function.
 
-Thread synchronization is available through either the queued messaging layer (ring buffer) and calling `PdBase::receiveMessages()` & `Pdbase::receiveMidi()` or via C++11 std::mutex (see below).
+The libpd C library uses locking internally for thread safety. Additional thread synchronization is available through the queued messaging layer (ring buffer) and calling `PdBase::receiveMessages()` & `Pdbase::receiveMidi()`.
 
 ## Building
 
-libpd is "plain C" and the C++ wrapper only uses the C++ Standard Template Library, so any C++ compiler should be able to build it. As with the C library, you will need to set a number of defines in your C flags, see the C api [Build Settings](https://github.com/libpd/libpd/wiki/libpd) section.
-
-Build libpd + the cpp wrapper using the Makefile:
-
-    make cpplib UTIL=true EXTRA=true
-
-### std::mutex
-
-Locking libpd function calls in PdBase using C++11 std::mutex is available as a conditional compilation option using the `LIBPD_USE_STD_MUTEX` define.
+libpd is "plain C" and the C++ wrapper is header-only and dependent on the C++ Standard Template Library. Any C++ compiler should be able to build projects with with it. As with the C library, you will need to set a number of defines in your C flags, see the C API [Build Settings](https://github.com/libpd/libpd/wiki/libpd) section.
 
 ## Detailed API Documentation
 
