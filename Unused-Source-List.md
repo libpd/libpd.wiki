@@ -35,5 +35,10 @@ src/s_watchdog.c
 src/u_pdreceive.c   
 src/u_pdsend.c  
 
-**binarymsg.c is directly included in pd~.c, it should not be built and linked directly**
-extra/pd~/binarymsg.c
+**extra**  
+extra/pd~/binarymsg.c\*
+
+---
+
+\* binarymsg.c is directly included in pd~.c, it should not be built and linked directly.
+ 
