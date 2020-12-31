@@ -86,6 +86,12 @@ Like `libpd_process_float`, but with short samples.  Float samples from Pd are c
 * `int libpd_process_raw(const float *inBuffer, float *outBuffer)`  
 Process one Pd tick and copy the contents of the buffers directly to/from Pd, without striping.  In other words, the channels will be stacked rather than interleaved in inBuffer and outBuffer.
 
+* `int libpd_process_raw_double(const double *inBuffer, double *outBuffer)`  
+Like `libpd_process_raw`, but with double samples.
+
+* `int libpd_process_raw_short(const short *inBuffer, short *outBuffer)`  
+Like `libpd_process_raw`, but with short samples.
+
 Note that libpd does not provide any timing functionality of its own.  It only keeps track of time in terms of the number of Pd ticks that have been processed.  Calling the process function at the right times is the responsibility of the client.
 
 ## Accessing arrays in Pd
@@ -94,6 +100,9 @@ libpd provides limited access to arrays in Pd.  In particular, it offers a pair 
 
 * `int libpd_arraysize(const char *name)`  
 Return the size of the given array, or a negative error code if the array doesn't exist.
+
+* `int libpd_resize_array(const char *name, long size)`  
+Resize the given array, or a negative error code if the array doesn't exist.
 
 * `int libpd_read_array(float *dest, const char *name, int offset, int n)`  
 Read n values of a named source array and write them to the dest, starting at offset, returns 0 on success.  Will return a negative error code if the array in Pd doesn't exist or if the range given by n and offset exceeds the range of the array.  Performs no bound checking on the float array dest.
