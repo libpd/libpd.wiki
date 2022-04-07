@@ -31,6 +31,7 @@ Optional build defines:
 * `PDINSTANCE`: compile with multi-instance support
 * `PDTHREADS`: compile with per-thread storage for global variables, required for multi-instance support
 * `PD_LONGINTTYPE`: set the default long integer type, for Windows 64 set this to "long long"
+* `PD_FLOATSIZE`: set the float precision, 32 (default) or 64, ex. `PD_FLOATSIZE=64`
 
 *Note: Dynamic loading is not allowed on the iOS App Store, so leave HAVE_LIBDL out.*
 
