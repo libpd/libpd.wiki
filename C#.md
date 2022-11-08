@@ -14,7 +14,7 @@ The code includes an [example of integrating LibPD with NAudio](https://github.c
 
 ### Class LibPDBinding.Managed.Pd
 
-This is the main class, and the only one that can be instanciated. You should only create one instance of this class. It deviates from the C API, because you cannot set the number of channels, sample rate and search paths later.
+This is the main class, and the only one that can be instanciated. It deviates from the C API, because you cannot set the number of channels, sample rate and search paths later.
 
 #### Constructors
 
