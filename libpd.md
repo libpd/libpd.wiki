@@ -336,22 +336,31 @@ libpd can support multiple instances when compiled with the PDINSTANCE and PDTHR
 Basic usage is to create an instance, then set the current instance to use when making libpd API calls. The t_pdinstance type is an instance pointer handle.
 
 * `t_pdinstance *libpd_new_instance(void)`  
-Create a new pd instance and returns an instance pointer handle or NULL when libpd is not compiled with PDINSTANCE.
+Create a new pd instance and set as current. Returns an instance pointer handle or NULL when libpd is compiled without PDINSTANCE.
 
 * `void libpd_set_instance(t_pdinstance *p)`  
-Set the current pd instance. Subsequent libpd calls will then affect this instance only. This does nothing when libpd is not compiled with PDINSTANCE.
+Set the current pd instance. Subsequent libpd calls will affect this instance only. Use this in place of pd_setinstance(). This does nothing when libpd is compiled without PDINSTANCE.
 
 * `void libpd_free_instance(t_pdinstance *p)`  
-Free a pd instance. Does nothing when libpd is not compiled with PDINSTANCE
+Free a pd instance and set main instance as current. Use this in place of pdinstance_free(). Does nothing when libpd is compiled without PDINSTANCE.
 
 * `t_pdinstance *libpd_this_instance(void)`  
-Get the current pd instance. Should always return a valid instance, regardless if libpd is compiled with PDINSTANCE or not.
+Get the current pd instance.
 
-* `t_pdinstance *libpd_get_instance(int index)`  
-Get a pd instance by index. Returns NULL if the index is out of bounds or "this" instance when libpd is not compiled with PDINSTANCE.
+* `t_pdinstance *libpd_main_instance(void)`
+Get the main pd instance. Always valid.
 
 * `int libpd_num_instances(void)`  
-Get the number of pd instances. Returns 1 when libpd is not compiled with PDINSTANCE.
+Get the number of pd instances, including the main instance. Returns number or 1 when libpd is compiled without PDINSTANCE.
+
+* `t_libpd_freehook libpd_freehook`
+`typedef void (*t_libpd_freehook)(void *data)`
+
+* `void libpd_set_instancedata(void *data, t_libpd_freehook freehook)`
+Set per-instance user data and optional free hook. If non-NULL, the freehook is called by libpd_free_instance().
+
+* `void* libpd_get_instancedata(void)`
+Get per-instance user data.
 
 ## Log Level
 
