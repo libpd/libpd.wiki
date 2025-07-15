@@ -347,19 +347,19 @@ Free a pd instance and set main instance as current. Use this in place of pdinst
 * `t_pdinstance *libpd_this_instance(void)`  
 Get the current pd instance.
 
-* `t_pdinstance *libpd_main_instance(void)`
+* `t_pdinstance *libpd_main_instance(void)`  
 Get the main pd instance. Always valid.
 
 * `int libpd_num_instances(void)`  
 Get the number of pd instances, including the main instance. Returns number or 1 when libpd is compiled without PDINSTANCE.
 
-* `t_libpd_freehook libpd_freehook`
+* `t_libpd_freehook libpd_freehook`  
 `typedef void (*t_libpd_freehook)(void *data)`
 
-* `void libpd_set_instancedata(void *data, t_libpd_freehook freehook)`
+* `void libpd_set_instancedata(void *data, t_libpd_freehook freehook)`  
 Set per-instance user data and optional free hook. If non-NULL, the freehook is called by libpd_free_instance().
 
-* `void* libpd_get_instancedata(void)`
+* `void* libpd_get_instancedata(void)`  
 Get per-instance user data.
 
 ## Log Level
